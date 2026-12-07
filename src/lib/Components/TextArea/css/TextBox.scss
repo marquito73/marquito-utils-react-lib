@@ -8,10 +8,8 @@
         border-radius: 5px;
         border-width: 1px;
         border-style: solid;
-        border-color: black;
+        border-color: transparent;
         transition: border-color 0.3s, filter 0.3s;
-        padding-inline: 0;
-        padding-block: 0;
     }
 
     > input:hover, > input:focus {

@@ -7,3 +7,4 @@ export { LangUtils } from "./LangUtils";
 export { SerializeUtils } from "./SerializeUtils";
 export { SerializableMap } from "./SerializableMap";
 export { ToastMessage } from "./Toast";
+export { ResultContent } from "./ResultContent";
