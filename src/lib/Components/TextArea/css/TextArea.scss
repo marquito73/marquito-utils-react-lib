@@ -1,43 +1,55 @@
-div.TextArea-React {
+.TextArea-React {
     width: inherit;
-}
 
-div.TextArea-React > textarea {
-    height: 62px;
-    width: 100%;
-    min-height: 62px;
-    min-width: 40px;
-    outline: none;
-    border-radius: 5px;
-    border-width: 1px;
-    border-style: solid;
-    border-color: black;
-    transition: border-color 0.3s, filter 0.3s;
-}
+    > textarea {
+        box-sizing: border-box;
+        height: 62px;
+        width: 100%;
+        min-height: 62px;
+        min-width: 40px;
+        padding: 0.4rem 0.6rem;
+        font: inherit;
+        color: inherit;
+        outline: none;
+        background-color: var(--marquito-input-background);
+        border-radius: var(--marquito-input-radius);
+        border-width: 1px;
+        border-style: solid;
+        border-color: var(--marquito-input-border-color);
+        transition: var(--marquito-input-transition);
+    }
 
-div.TextArea-React.WithoutBorder > textarea {
-    border-width: 0;
-}
+    > textarea {
+        border-width: 0;
+    }
 
-div.TextArea-React > textarea:hover, 
-div.TextArea-React > textarea:focus {
-    border-color: deepskyblue;
-}
+    > textarea:hover {
+        background-color: var(--marquito-input-background-active);
+        border-color: var(--marquito-input-border-color-hover);
+        box-shadow: 0 0 0 1px var(--marquito-input-border-color-hover);
+    }
 
-div.TextArea-React.BrightnessWhenHoverFocus > textarea:hover, 
-div.TextArea-React.BrightnessWhenHoverFocus > textarea:focus {
-    filter: brightness(1.1);
-}
+    > textarea:focus {
+        background-color: var(--marquito-input-background-active);
+        border-color: var(--marquito-input-border-color-focus);
+        box-shadow: 0 0 0 1px var(--marquito-input-border-color-focus);
+    }
 
-div.TextArea-React.horizontalResizeEnabled.verticalResizeEnabled > textarea {
-    resize: both;
-}
-div.TextArea-React.horizontalResizeEnabled:not(.verticalResizeEnabled) > textarea {
-    resize: horizontal;
-}
-div.TextArea-React.verticalResizeEnabled:not(.horizontalResizeEnabled) > textarea {
-    resize: vertical;
-}
-div.TextArea-React:not(.horizontalResizeEnabled):not(.verticalResizeEnabled) > textarea {
-    resize: none;
+    &.BrightnessWhenHoverFocus > textarea:hover, 
+    &.BrightnessWhenHoverFocus > textarea:focus {
+        filter: brightness(1.1);
+    }
+
+    &.horizontalResizeEnabled.verticalResizeEnabled > textarea {
+        resize: both;
+    }
+    &.horizontalResizeEnabled:not(.verticalResizeEnabled) > textarea {
+        resize: horizontal;
+    }
+    &.verticalResizeEnabled:not(.horizontalResizeEnabled) > textarea {
+        resize: vertical;
+    }
+    &:not(.horizontalResizeEnabled):not(.verticalResizeEnabled) > textarea {
+        resize: none;
+    }
 }

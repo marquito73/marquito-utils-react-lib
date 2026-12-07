@@ -17,7 +17,7 @@ export const TestTextArea = (value: string, placeHolder: string) => {
         Attributes: new Map(),
         Events: new Map(),
         HasBorder: false,
-        BackgroundColor: "grey",
+        BackgroundColor: "",
         BrightnessWhenHoverFocus: false,
     };
 

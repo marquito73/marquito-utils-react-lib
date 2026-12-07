@@ -2,28 +2,41 @@
     width: inherit;
 
     > input {
-        height: 20px;
-        width: calc(100% - 2px);
+        box-sizing: border-box;
+        height: var(--marquito-input-height);
+        width: 100%;
+        padding: var(--marquito-input-padding);
+        font: inherit;
+        color: inherit;
         outline: none;
-        border-radius: 5px;
+        background-color: var(--marquito-input-background);
+        border-radius: var(--marquito-input-radius);
         border-width: 1px;
         border-style: solid;
-        border-color: transparent;
-        transition: border-color 0.3s, filter 0.3s;
+        border-color: var(--marquito-input-border-color);
+        transition: var(--marquito-input-transition);
     }
 
-    > input:hover, > input:focus {
-        border-color: deepskyblue;
+    > input:hover {
+        background-color: var(--marquito-input-background-active);
+        border-color: var(--marquito-input-border-color-hover);
+        box-shadow: 0 0 0 1px var(--marquito-input-border-color-hover);
     }
-}
 
-.TextBox-React.WithoutBorder > input {
-    width: 100%;
-    border-width: 0;
-}
+    > input:focus {
+        background-color: var(--marquito-input-background-active);
+        border-color: var(--marquito-input-border-color-focus);
+        box-shadow: 0 0 0 1px var(--marquito-input-border-color-focus);
+    }
 
-.TextBox-React.BrightnessWhenHoverFocus {
-    > input:hover, > input:focus {
-        filter: brightness(1.1);
+    &.WithoutBorder > input {
+        width: 100%;
+        border-width: 0;
+    }
+
+    &.BrightnessWhenHoverFocus {
+        > input:hover, > input:focus {
+            filter: brightness(1.1);
+        }
     }
 }

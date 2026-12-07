@@ -4,61 +4,72 @@
 
     > .react-datepicker-wrapper {
         input {
-            width: calc(100% - 2px);
-            height: 20px;
+            box-sizing: border-box;
+            width: 100%;
+            height: var(--marquito-input-height);
+            padding: var(--marquito-input-padding);
+            font: inherit;
+            color: inherit;
             outline: none;
-            border-radius: 5px;
+            background-color: var(--marquito-input-background);
+            border-radius: var(--marquito-input-radius);
             border-width: 1px;
             border-style: solid;
-            border-color: black;
-            transition: border-color 0.3s, filter 0.3s;
-            padding-inline: 0;
-            padding-block: 0;
+            border-color: var(--marquito-input-border-color);
+            transition: var(--marquito-input-transition);
         }
 
-        input:hover, input:focus {
-            border-color: deepskyblue !important;
+        input:hover {
+            background-color: var(--marquito-input-background-active);
+            border-color: var(--marquito-input-border-color-hover);
+            box-shadow: 0 0 0 1px var(--marquito-input-border-color-hover);
+        }
+
+        input:focus {
+            background-color: var(--marquito-input-background-active);
+            border-color: var(--marquito-input-border-color-focus);
+            box-shadow: 0 0 0 1px var(--marquito-input-border-color-focus);
         }
     }
 
     > .react-datepicker-wrapper, > .react-datepicker-wrapper > *, > .react-datepicker-wrapper > * > input {
         min-width: inherit;
     }
-}
 
-.DatePicker-React.WithoutBorder > .react-datepicker-wrapper input {
-    width: 100%;
-    border-width: 0;
-}
-
-.DatePicker-React.BrightnessWhenHoverFocus > .react-datepicker-wrapper {
-    input:hover, input:focus {
-        filter: brightness(1.1);
+    &.WithoutBorder > .react-datepicker-wrapper input {
+        width: 100%;
+        border-width: 0;
     }
-}
 
-.DatePicker-React > .react-datepicker__tab-loop * {
-    transition: background-color 0.3s, color 0.3s;
-    user-select: none;
-}
-.DatePicker-React .react-datepicker__day {
-    border-radius: 25px;    
-}
+    &.BrightnessWhenHoverFocus > .react-datepicker-wrapper {
+        input:hover, input:focus {
+            filter: brightness(1.1);
+        }
+    }
 
-.DatePicker-React .react-datepicker__day--selected,
-.DatePicker-React .react-datepicker__day--keyboard-selected:hover {
-    background-color: deepskyblue;
-    color: white;
-}
+    > .react-datepicker__tab-loop * {
+        transition: background-color 0.3s, color 0.3s;
+        user-select: none;
+    }
+    .react-datepicker__day {
+        border-radius: 25px;    
+    }
 
-.DatePicker-React .react-datepicker__navigation *::before,
-.DatePicker-React .react-datepicker__year-read-view .react-datepicker__year-read-view--down-arrow, 
-.DatePicker-React .react-datepicker__month-read-view .react-datepicker__month-read-view--down-arrow {
-    transition: border-color 0.3s;
-}
+    .react-datepicker__day--selected,
+    .react-datepicker__day--keyboard-selected:hover {
+        background-color: deepskyblue;
+        color: white;
+    }
 
-.DatePicker-React .react-datepicker__navigation:hover *::before,
-.DatePicker-React .react-datepicker__year-read-view:hover .react-datepicker__year-read-view--down-arrow, 
-.DatePicker-React .react-datepicker__month-read-view:hover .react-datepicker__month-read-view--down-arrow {
-    border-color: deepskyblue !important;
+    .react-datepicker__navigation *::before,
+    .react-datepicker__year-read-view .react-datepicker__year-read-view--down-arrow, 
+    .react-datepicker__month-read-view .react-datepicker__month-read-view--down-arrow {
+        transition: border-color 0.3s;
+    }
+
+    .react-datepicker__navigation:hover *::before,
+    .react-datepicker__year-read-view:hover .react-datepicker__year-read-view--down-arrow, 
+    .react-datepicker__month-read-view:hover .react-datepicker__month-read-view--down-arrow {
+        border-color: deepskyblue !important;
+    }
 }

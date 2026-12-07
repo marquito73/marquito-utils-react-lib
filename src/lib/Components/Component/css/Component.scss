@@ -1,3 +1,21 @@
+:root {
+    --marquito-border-color: #e3e8ef;
+    --marquito-background-color: #ffffff;
+    --marquito-text: #2d3748;
+    --marquito-muted: #718096;
+
+    --marquito-input-border-color: transparent;
+    --marquito-input-border-color-hover: #2196f32e;
+    --marquito-input-border-color-focus: #2195f380;
+    --marquito-input-background: transparent;
+    --marquito-input-background-active: var(--marquito-background-color);
+
+    --marquito-input-height: 1.9rem;
+    --marquito-input-padding: 0 0.6rem;
+    --marquito-input-radius: 6px;
+    --marquito-input-transition: border-color 0.2s, background-color 0.2s, box-shadow 0.2s, filter 0.3s;
+}
+
 .hidden {
     display: none !important;
 }

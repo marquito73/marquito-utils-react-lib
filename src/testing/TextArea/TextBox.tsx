@@ -17,7 +17,7 @@ export const TestTextBox = (value: string, placeHolder: string) => {
         Events: new Map(),
         Type: "text",
         HasBorder: false,
-        BackgroundColor: "grey",
+        BackgroundColor: "",
         BrightnessWhenHoverFocus: false,
     };
 

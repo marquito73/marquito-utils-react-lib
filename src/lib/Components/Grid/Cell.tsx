@@ -135,7 +135,7 @@ export class Cell<Props extends CellProps> extends Component<Props & CellProps, 
         const txtProps: LabelProps = {
             Text: value,
             BoldText: false,
-            TextColor: "red",
+            TextColor: "",
             TextSize: 15,
             For: "",
             Id: "lbl" + this.GetCellExtensionId(),

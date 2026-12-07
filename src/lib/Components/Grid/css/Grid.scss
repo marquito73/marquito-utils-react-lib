@@ -1,65 +1,165 @@
 .Grid-React {
+    --grid-border: var(--marquito-border-color);
+    --grid-header-bg: #f5f7fb;
+    --grid-header-text: #4a5568;
+    --grid-text: var(--marquito-text);
+    --grid-muted: var(--marquito-muted);
+    --grid-row-bg: var(--marquito-background-color);
+    --grid-row-alt-bg: #fafbfd;
+    --grid-row-hover-bg: #eaf4fe;
+    --grid-radius: 10px;
+
     display: flex;
     flex-direction: column;
-    border-width: 0.1rem;
-    border-style: solid;
+    box-sizing: border-box;
+    overflow: hidden;
+    background-color: var(--grid-row-bg);
+    color: var(--grid-text);
+    border: 1px solid var(--grid-border);
+    border-radius: var(--grid-radius);
+    box-shadow: 0 1px 3px rgba(16, 24, 40, 0.08);
+    font-size: 14px;
 
     > .Grid {
+        flex: 1 1 auto;
+        min-height: 0;
         width: 100%;
-        height: calc(100% - 1.5rem);
-        border-collapse: collapse;
         display: block;
-        overflow: scroll !important;
-        
+        overflow: auto;
+        border-collapse: collapse;
+
+        @supports not selector(::-webkit-scrollbar) {
+            scrollbar-width: thin;
+            scrollbar-color: #c3cad6 transparent;
+        }
+
+        &::-webkit-scrollbar {
+            width: 10px;
+            height: 10px;
+        }
+
+        &::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        &::-webkit-scrollbar-thumb {
+            background-color: #c3cad6;
+            border-radius: 10px;
+            border: 2px solid transparent;
+            background-clip: content-box;
+        }
+
+        &::-webkit-scrollbar-thumb:hover {
+            background-color: #a0a9ba;
+        }
+
+        &::-webkit-scrollbar-corner {
+            background: transparent;
+        }
+
         > .GridHeader {
-            display: flex;
-            flex-direction: row;
-            background-color: #66f2c8af;
+            display: block;
+            width: max-content;
+            min-width: 100%;
             position: sticky;
             top: 0;
             z-index: 1;
+            background-color: var(--grid-header-bg);
+            box-shadow: 0 1px 0 var(--grid-border);
 
             > .GridRow-React {
                 display: flex;
                 flex-direction: row;
-                background-color: #66f2c8af;
+                background-color: inherit;
 
                 > th {
-                    padding: 5px;
-                    text-align: center;
+                    flex: none;
+                    padding: 0.7rem 5px;
+                    text-align: left;
                     background-color: inherit;
-                    display: inline-block;
+                    color: var(--grid-header-text);
+                    font-size: 0.75rem;
+                    font-weight: 600;
+                    letter-spacing: 0.04em;
+                    text-transform: uppercase;
                     user-select: none;
+                }
+
+                > th.grid_content_number,
+                > th.grid_content_currency {
+                    text-align: right;
+                }
+
+                > th.grid_content_boolean {
+                    text-align: center;
                 }
             }
         }
+
         > .GridBody {
-            height: calc(100% - 2.8rem);
             display: block;
             width: max-content;
+            min-width: 100%;
 
             > .GridRow-React {
-                background-color: white;
-                transition: background-color 0.3s;
-                
+                display: flex;
+                flex-direction: row;
+                align-items: center;
+                min-height: 2.75rem;
+                background-color: var(--grid-row-bg);
+                border-bottom: 1px solid var(--grid-border);
+                transition: background-color 0.2s;
+
                 > td {
-                    text-align-last: center;
-                    padding: 5px;
+                    flex: none;
+                    display: flex;
+                    align-items: center;
+                    padding: 0.35rem 5px;
+                    text-align: left;
+                    overflow: hidden;
 
                     > * {
-                        justify-content: center !important;
+                        justify-content: flex-start !important;
                         padding: 0 !important;
                         width: 100%;
+                    }
+
+                    .Label-React > label {
+                        padding-inline: 4px;
+                        white-space: nowrap;
+                        overflow: hidden;
+                        text-overflow: ellipsis;
+                    }
+                }
+
+                > td.grid_content_number,
+                > td.grid_content_currency {
+                    > * {
+                        justify-content: flex-end !important;
+                    }
+
+                    input {
+                        text-align: right;
+                    }
+                }
+
+                > td.grid_content_boolean {
+                    > * {
+                        justify-content: center !important;
                     }
                 }
             }
 
             > .GridRow-React:nth-child(even) {
-                background-color: #f8f6ff;
+                background-color: var(--grid-row-alt-bg);
             }
 
             > .GridRow-React:hover {
-                background-color: antiquewhite;
+                background-color: var(--grid-row-hover-bg);
+            }
+
+            > .GridRow-React:last-child {
+                border-bottom-color: transparent;
             }
         }
 
@@ -90,8 +190,8 @@
             }
 
             > .grid_content_number {
-                width: 4rem;
-                min-width: 4rem;
+                width: 7rem;
+                min-width: 7rem;
             }
 
             > .grid_content_currency {
@@ -100,26 +200,32 @@
             }
 
             > .grid_content_boolean {
-                width: 3rem;
-                min-width: 3rem;
+                width: 6rem;
+                min-width: 6rem;
             }
         }
     }
 
     > .GridFooter {
-        width: calc(100% - 2rem);
-        height: 1.5rem;
-        padding-left: 1rem;
-        padding-right: 1rem;
+        flex: none;
+        box-sizing: border-box;
+        width: 100%;
+        padding: 0.4rem 1rem;
         display: flex;
         flex-direction: row;
         justify-content: space-between;
+        align-items: center;
+        background-color: var(--grid-header-bg);
+        border-top: 1px solid var(--grid-border);
+        color: var(--grid-muted);
+
+        .GridPagination label {
+            color: var(--grid-muted) !important;
+            font-size: 0.8rem !important;
+        }
     }
 
     > .Grid.withoutBorder {
         border-color: transparent;
-    }
-    > .Grid:not(.withoutBorder) {
-        border-color: black;
     }
 }

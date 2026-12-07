@@ -20,7 +20,7 @@ export const TestDatePicker = (date: Date, onChangeCallback: Function) => {
         Attributes: new Map(),
         Events: events,
         HasBorder: false,
-        BackgroundColor: "grey",
+        BackgroundColor: "",
         BrightnessWhenHoverFocus: false,
     };
 
