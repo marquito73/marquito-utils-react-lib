@@ -10,4 +10,5 @@ export enum EnumInputType {
     Radio,
     Toogle,
     Country,
+    Select,
 }

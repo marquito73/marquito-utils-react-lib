@@ -23,6 +23,20 @@
     border-color: deepskyblue;
 }
 
+.ContentBox-React > input {
+        &:hover {
+            background-color: var(--marquito-input-background-active);
+            border-color: var(--marquito-input-border-color-hover);
+            box-shadow: 0 0 0 1px var(--marquito-input-border-color-hover);
+        }
+
+        &:focus {
+            background-color: var(--marquito-input-background-active);
+            border-color: var(--marquito-input-border-color-focus);
+            box-shadow: 0 0 0 1px var(--marquito-input-border-color-focus);
+        }
+    }
+
 // Options
 .ContentBox-React > .ContentBoxOptions {
     width: calc(100% - 10px);

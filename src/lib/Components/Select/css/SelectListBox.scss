@@ -1,0 +1,9 @@
+.SelectListBox-React {
+    > input {
+        cursor: pointer;
+    }
+
+    > .ContentBoxOptions > * {
+        width: 100%;
+    }
+}

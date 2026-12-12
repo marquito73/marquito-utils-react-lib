@@ -6,6 +6,7 @@ import { CheckBox } from "./CheckBox";
 import { CheckRadioBoxProps } from "./CheckRadioBox";
 import { RadioBox } from "./RadioBox";
 import { CountryBox } from "./Country/CountryBox";
+import { SelectBox } from "./SelectBox";
 
 export interface OptionProps extends ComponentProps {
     Caption: string,
@@ -53,6 +54,9 @@ export abstract class Option<Props extends OptionProps> extends Component<Props 
         } else if (this.props.CheckType == EnumInputType.Country) {
             props.Type = "country";
             component = (<CountryBox {...props}/>);
+        } else if (this.props.CheckType == EnumInputType.Select) {
+            props.Type = "radio";
+            component = (<SelectBox {...props}/>);
         } else {
             const optProps: LabelProps = {
                 Text: this.props.Caption,

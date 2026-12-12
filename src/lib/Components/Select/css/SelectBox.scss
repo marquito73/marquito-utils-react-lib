@@ -1,0 +1,30 @@
+.SelectBox-React {
+    display: flex;
+
+    > label {
+        display: flex;
+        width: 100%;
+        padding: 2px 6px;
+        border-radius: 3px;
+        cursor: pointer;
+        user-select: none;
+        transition: background-color 0.3s;
+    }
+
+    &:hover {
+        background-color: rgba(deepskyblue, 0.2);
+    }
+
+    &:has(> input:checked) {
+        background-color: #2196F3;
+        color: white;
+    }
+
+    > input {
+        width: 0px;
+        height: 0px;
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        appearance: none;
+    }
+}

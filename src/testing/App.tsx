@@ -10,6 +10,7 @@ import { EnumEvent, EnumToastType } from "../lib/Enums";
 import { TestTabs } from "./Menu/Tabs";
 import { TestCheckListBox } from "./Select/CheckListBox";
 import { TestRadioListBox } from "./Select/RadioListBox";
+import { TestSelectListBox } from "./Select/SelectListBox";
 import { TestDatePicker } from "./TextArea/DatePicker";
 import { TestProgressBar } from "./Progress/ProgressBar";
 import { TestTextArea } from "./TextArea/TextArea";
@@ -138,6 +139,15 @@ export default class App extends React.Component<{}, {}> {
         const captions: Array<string> = new Array("Radiobox 0", "Radiobox 1", "Radiobox 2", "Radiobox 3");
 
         return TestRadioListBox(selecteds, values, captions);
+    }
+
+    // SelectListBox
+    public getTestSelectListBox = () => {
+        const selecteds: Array<boolean> = new Array(false, false, false, false);
+        const values: Array<string> = new Array("0", "1", "2", "3");
+        const captions: Array<string> = new Array("Option 0", "Option 1", "Option 2", "Option 3");
+
+        return TestSelectListBox(selecteds, values, captions);
     }
 
     public getTestCountryListBox = () => {
@@ -358,6 +368,9 @@ export default class App extends React.Component<{}, {}> {
                             </div>
                             <div id="radiolistbox">
                                 <this.getTestRadioListBox/>
+                            </div>
+                            <div id="selectlistbox">
+                                <this.getTestSelectListBox/>
                             </div>
                             <div id="countrylistbox">
                                 <this.getTestCountryListBox/>
