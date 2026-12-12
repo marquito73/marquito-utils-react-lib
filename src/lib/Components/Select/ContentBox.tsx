@@ -37,7 +37,7 @@ extends Component<Props & ContentBoxProps, {}> {
             cssStyles.backgroundColor = this.props.BackgroundColor;
         }
 
-        const valuesChecked: Array<string> = this.props.Options
+        const valuesChecked: Array<string> = this.GetOptions()
             .filter(option => option.Selected)
             .map(option => option.Value);
 
@@ -75,10 +75,14 @@ extends Component<Props & ContentBoxProps, {}> {
 
         this.SetInputValue(valuesChecked, new Selector(event.currentTarget));
 
-        this.ExecuteFunction(EnumEvent.Change)();
+        this.ExecuteFunction(EnumEvent.Change, this.GetChangeEventData(valuesChecked))();
     }
 
-    protected SetInputValue = (values: Array<string>, listBoxSelector: Selector) => {
+    protected GetChangeEventData(_values: Array<string>): object | undefined {
+        return undefined;
+    }
+
+    protected SetInputValue(values: Array<string>, listBoxSelector: Selector) {
         // The input for the summary
         const input: HTMLInputElement = listBoxSelector.Children("input").First() as HTMLInputElement;
         // Affect values to input summary
@@ -124,7 +128,7 @@ extends Component<Props & ContentBoxProps, {}> {
                 style={cssStyles}
             >
                 {
-                    this.props.Options.map((option) => {
+                    this.GetOptions().map((option) => {
                         return (
                             <Option {...option} key={option.Id}/>
                         );
@@ -132,6 +136,10 @@ extends Component<Props & ContentBoxProps, {}> {
                 }
             </div>
         );
+    }
+
+    protected GetOptions = (): Array<OptionProps> => {
+        return this.props.Options;
     }
 
     private HandleMouseLeave = (event: React.MouseEvent<HTMLInputElement>) => {

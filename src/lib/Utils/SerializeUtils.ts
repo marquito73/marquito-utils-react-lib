@@ -16,6 +16,7 @@ export class SerializeUtils {
             ...this.GetRadioBoxs(formElement).entries(),
             ...this.GetCheckListBoxs(formElement).entries(),
             ...this.GetRadioListBoxs(formElement).entries(),
+            ...this.GetSelectListBoxs(formElement).entries(),
         ]);
     }
 
@@ -80,6 +81,19 @@ export class SerializeUtils {
 
     private static GetRadioListBoxs = (formElement: HTMLFormElement) : SerializableMap<string, any> => {
         return this.GetContentBoxs(formElement, ".RadioListBox-React", ".RadioBox-React");
+    }
+
+    private static GetSelectListBoxs = (formElement: HTMLFormElement) : SerializableMap<string, string> => {
+        const selectBoxs: SerializableMap<string, string> = new SerializableMap();
+
+        new Selector(formElement).Find(".SelectListBox-React")
+            .Where(element => new Selector(element).Closest(".Grid-React").Count() === 0)
+            .ForEach(element => {
+                const selected = element.querySelector<HTMLInputElement>(".SelectBox-React input:checked");
+                selectBoxs.set(element.id, selected ? selected.value : "");
+            });
+
+        return selectBoxs;
     }
 
     private static GetContentBoxs = (formElement: HTMLFormElement, contentBoxReactClass: string, checkRadioInputReactClass: string) : SerializableMap<string, SerializableMap<string, any>> => {

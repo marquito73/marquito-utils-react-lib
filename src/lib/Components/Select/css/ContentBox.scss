@@ -7,11 +7,12 @@
     width: 100%;
     height: 20px;
     outline: none;
-    border-radius: 5px;
+    background-color: var(--marquito-input-background);
+    border-radius: var(--marquito-input-radius);
     border-width: 1px;
     border-style: solid;
-    border-color: black;
-    transition: border-color 0.3s;
+    border-color: var(--marquito-input-border-color);
+    transition: var(--marquito-input-transition);
 }
 
 .ContentBox-React.WithoutBorder > input {
