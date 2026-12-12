@@ -9,7 +9,7 @@ import { Selector } from "../../../Utils";
 export class CountryBox<Props extends CheckRadioBoxProps> 
 extends CheckRadioBox<Props & CheckRadioBoxProps> {
     render() {
-        this.props.CssClass.push("CountryBox-React");
+        this.AddCssClass("CountryBox-React");
 
         return (
             <div 
@@ -52,11 +52,11 @@ extends CheckRadioBox<Props & CheckRadioBoxProps> {
             TextSize: 14,
             Id: `${this.props.Id}Label`,
             Name: `${this.props.Name}Label`,
-            CssClass: new Array(),
+            CssClass: new Set<string>(),
             Attributes: new Map(),
             Events: new Map()
         };
-        countryLabelProps.CssClass.push("CountryBoxCaption");
+        countryLabelProps.CssClass?.add("CountryBoxCaption");
 
         return (
             <Label {...countryLabelProps}></Label>

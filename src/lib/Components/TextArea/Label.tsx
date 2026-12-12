@@ -40,7 +40,7 @@ export class Label<Props extends LabelProps> extends Component<Props & LabelProp
             cssStyles.fontSize = this.props.TextSize + "px";
         }
 
-		this.props.CssClass.push("Label-React");
+		this.AddCssClass("Label-React");
 		
 		return (
 			<div 

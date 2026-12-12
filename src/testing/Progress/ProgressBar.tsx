@@ -17,12 +17,12 @@ export const TestProgressBar = (value: number, progressColor: string, changeElem
         HideValue: false,
         Id: "pbTest",
         Name: "pbTest",
-        CssClass: new Array(),
+        CssClass: new Set<string>(),
         Attributes: new Map(),
         Events: new Map()
     };
 
-    chkProps.Events.set(EnumEvent.Check, Function("document.testCheck()"));
+    chkProps.Events?.set(EnumEvent.Check, Function("document.testCheck()"));
 
     return (
         <ProgressBar {...chkProps}/>

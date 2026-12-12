@@ -15,7 +15,7 @@ export const TestIconButton = (id: string, caption: string, iconClass: string, i
         OpenInNewTab: openInNewTab,
         Id: id,
         Name: id,
-        CssClass: new Array(),
+        CssClass: new Set<string>(),
         Attributes: new Map(),
         Events: events
     };

@@ -41,7 +41,7 @@ export abstract class Option<Props extends OptionProps> extends Component<Props 
             Type: "",
             Id: this.props.Id,
             Name: this.props.Name,
-            CssClass: this.props.CssClass,
+            CssClass: new Set(this.GetOwnCssClasses()),
             Attributes: this.props.Attributes,
             Events: this.props.Events
         }
@@ -66,7 +66,7 @@ export abstract class Option<Props extends OptionProps> extends Component<Props 
                 TextSize: 10,
                 Id: this.props.Id,
                 Name: this.props.Name,
-                CssClass: this.props.CssClass,
+                CssClass: new Set(this.GetOwnCssClasses()),
                 Attributes: this.props.Attributes,
                 Events: this.props.Events
             }

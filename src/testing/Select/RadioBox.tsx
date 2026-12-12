@@ -12,9 +12,6 @@ export const TestRadioBox = (selected: boolean, value: string) => {
         Type: "radio",
         Id: "rbTest" + value,
         Name: "rbTest",
-        CssClass: new Array(),
-        Attributes: new Map(),
-        Events: new Map()
     };
 
     return (

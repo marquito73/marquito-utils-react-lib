@@ -16,7 +16,7 @@ extends Chart<Props & RadarChartProps, {}> {
 	constructor(props: Props & RadarChartProps, state: Props & ChartState) {
         super(props, state);
         
-		this.props.CssClass.push("RadarChart-React");
+		this.AddCssClass("RadarChart-React");
     }
 
 	render() {

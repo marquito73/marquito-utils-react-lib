@@ -14,15 +14,15 @@ export interface TextBoxProps extends ComponentProps {
 	/**
 	 * Placeholder of textbox
 	 * */
-	PlaceHolder: string,
+	PlaceHolder?: string,
 	/**
 	 * Textbox is readonly ?
 	 */
-	ReadOnly: boolean,
+	ReadOnly?: boolean,
 	/**
 	 * Check spelling ?
 	 */
-	SpellCheck: boolean,
+	SpellCheck?: boolean,
 	/**
 	 * Textbox type
 	 */
@@ -30,15 +30,15 @@ export interface TextBoxProps extends ComponentProps {
 	/**
 	 * The component has a border ?
 	 */
-	HasBorder: boolean,
+	HasBorder?: boolean,
 	/**
 	 * The component's background color
 	 */
-	BackgroundColor: string,
+	BackgroundColor?: string,
 	/**
 	 * Add minor brightness effect when component is hovered / focused ?
 	 */
-	BrightnessWhenHoverFocus: boolean,
+	BrightnessWhenHoverFocus?: boolean,
 }
 
 export interface TextBoxState extends ComponentState {
@@ -56,11 +56,11 @@ export class TextBox<Props extends TextBoxProps> extends Component<Props & TextB
         }
         this.AddCssClass("TextBox-React");
 
-        if (!this.props.HasBorder) {
+        if (!(this.props.HasBorder ?? true)) {
             this.AddCssClass("WithoutBorder");
         }
 
-        if (this.props.BrightnessWhenHoverFocus) {
+        if (this.props.BrightnessWhenHoverFocus ?? false) {
             this.AddCssClass("BrightnessWhenHoverFocus");
         }
 	}
@@ -68,7 +68,7 @@ export class TextBox<Props extends TextBoxProps> extends Component<Props & TextB
 	render() {
         const cssStyles: CSS.Properties = {};
         if (Utils.IsNotEmpty(this.props.BackgroundColor)) {
-            cssStyles.backgroundColor = this.props.BackgroundColor;
+            cssStyles.backgroundColor = this.props.BackgroundColor ?? "";
         }
 		return (
 			<div 
@@ -79,9 +79,9 @@ export class TextBox<Props extends TextBoxProps> extends Component<Props & TextB
 				<input
 					id={this.props.Id} 
 					value={this.state.Value}
-					placeholder={this.props.PlaceHolder}
-					readOnly={this.props.ReadOnly}
-					spellCheck={this.props.SpellCheck}
+					placeholder={this.props.PlaceHolder ?? ""}
+					readOnly={this.props.ReadOnly ?? false}
+					spellCheck={this.props.SpellCheck ?? true}
 					type={this.props.Type}
 					style={cssStyles}
 					onChange={this.HandleTextBoxChange} 

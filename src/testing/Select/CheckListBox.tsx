@@ -16,9 +16,6 @@ export const TestCheckListBox = (selecteds: Array<boolean>, values: Array<string
             CheckType: EnumInputType.Check,
             Id: `optChkTest${i}`,
             Name: `optChkTest${i}`,
-            CssClass: new Array(),
-            Attributes: new Map(),
-            Events: new Map()
         }
 
         optionsProps.push(optionProps);
@@ -31,9 +28,6 @@ export const TestCheckListBox = (selecteds: Array<boolean>, values: Array<string
         PlaceHolder: "Placeholder checklistbox",
         Id: "clbTest",
         Name: "clbTest",
-        CssClass: new Array(),
-        Attributes: new Map(),
-        Events: new Map()
     }
 
     return (

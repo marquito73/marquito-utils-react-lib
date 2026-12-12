@@ -39,7 +39,7 @@ export class Spinner<Props extends SpinnerProps> extends Component<Props & Spinn
 			IconColor: this.props.SpinnerIconColor,
 			Id: `${this.props.Id}_spinnerIcon`,
 			Name: `${this.props.Id}_spinnerIcon`,
-			CssClass: new Array(),
+			CssClass: new Set<string>(),
 			Attributes: new Map(),
 			Events: new Map(),
 			IconSize: 15,

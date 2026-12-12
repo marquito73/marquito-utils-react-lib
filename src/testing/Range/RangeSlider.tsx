@@ -11,7 +11,7 @@ export const TestRangeSlider = (value: number, min: number, max: number, step: n
         Step: step,
         Id: "rsTest",
         Name: "rsTest",
-        CssClass: new Array(),
+        CssClass: new Set<string>(),
         Attributes: new Map(),
         Events: new Map()
     };

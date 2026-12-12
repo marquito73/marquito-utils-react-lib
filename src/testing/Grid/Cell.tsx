@@ -35,7 +35,7 @@ export const TestGridCell = (value: any, cellType: EnumContentType, colName: str
         CellType: cellType,
         Id: getCellExtensionId(colName, 0, 0),
         Name: getCellExtensionName(colName),
-        CssClass: new Array(),
+        CssClass: new Set<string>(),
         Attributes: new Map(),
         Events: new Map()
     };

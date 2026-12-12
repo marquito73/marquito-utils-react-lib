@@ -59,8 +59,8 @@ extends Component<Props & CountryFlagListBoxProps, CountryFlagListBoxState> {
             SelectedFlagValue: selectedFlag,
         }
 
-        this.props.CssClass.push("CountryFlagListBox-React");
-        this.props.CssClass.push("ContentBox-React");
+        this.AddCssClass("CountryFlagListBox-React");
+        this.AddCssClass("ContentBox-React");
     }
 
     render() {
@@ -177,7 +177,7 @@ extends Component<Props & CountryFlagListBoxProps, CountryFlagListBoxState> {
                 CheckType: EnumInputType.Country,
                 Id: `opt${isoCode[0]}`,
                 Name: `opt${isoCode[0]}`,
-                CssClass: new Array(),
+                CssClass: new Set<string>(),
                 Attributes: new Map(),
                 Events: new Map()
             };

@@ -13,9 +13,6 @@ export const TestCountryListBox = () => {
         PlaceHolder: "Placeholder countrylistbox",
         Id: "clbCountryTest",
         Name: "clbCountryTest",
-        CssClass: new Array(),
-        Attributes: new Map(),
-        Events: new Map(),
         FilterCountries: new Array(),
         //FilterCountries: ["FR", "US", "GB"],
     }

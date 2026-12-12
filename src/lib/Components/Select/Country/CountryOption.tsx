@@ -11,7 +11,7 @@ extends Option<Props & OptionProps> {
         return component;
     }
     render() {
-        this.props.CssClass.push("CountryOption-React");
+        this.AddCssClass("CountryOption-React");
 
         return (
             super.render()

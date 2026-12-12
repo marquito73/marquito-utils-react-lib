@@ -207,11 +207,11 @@ export class Popup<Props extends PopupProps> extends Component<Props & PopupProp
             TitleType: EnumTitleType.H2,
             Id: `${this.props.Id}Title`,
             Name: `${this.props.Name}Title`,
-            CssClass: new Array(),
+            CssClass: new Set<string>(),
             Attributes: new Map(),
             Events: new Map()
         }
-        popupTitle.CssClass.push("PopupTitle");
+        popupTitle.CssClass?.add("PopupTitle");
         // Min size popup button
         const minSizePopupButton = this.GetHeaderPopupButton("icon-shrink2", "ReducePopup", "Reduce popup size", 
             this.props.CanBeResized, this.ReducePopupSize);
@@ -260,17 +260,17 @@ export class Popup<Props extends PopupProps> extends Component<Props & PopupProp
             OpenInNewTab: false,
             Id: `${this.props.Id}${buttonName}`,
             Name: `${this.props.Name}${buttonName}`,
-            CssClass: new Array(),
+            CssClass: new Set<string>(),
             Attributes: new Map(),
             Events: new Map(),
             IconSize: 15,
         }
 
         if (!isEnabled) {
-            closePopupProps.CssClass.push("disabled");
+            closePopupProps.CssClass?.add("disabled");
         }
 
-        closePopupProps.Events.set(EnumEvent.Click, clicFunction);
+        closePopupProps.Events?.set(EnumEvent.Click, clicFunction);
 
         return (
             <IconButton {...closePopupProps}/>
@@ -375,7 +375,7 @@ export class Popup<Props extends PopupProps> extends Component<Props & PopupProp
 
             buttonProps.CaptionColor = this.props.MainStyleColor;
             
-            buttonProps.Events.set(EnumEvent.Click, this.GetActionMethodCall(buttonUrl));
+            buttonProps.Events?.set(EnumEvent.Click, this.GetActionMethodCall(buttonUrl));
 
             return (
                 <Button {...buttonProps!}/>
@@ -412,8 +412,7 @@ export class Popup<Props extends PopupProps> extends Component<Props & PopupProp
      * Open the popup
      */
     private OpenPopup = () => {
-        const index = this.props.CssClass.indexOf("PopupHide");
-        if (this.props.CssClass.includes("PopupHide") && index != -1) {
+        if (this.HasCssClass("PopupHide")) {
 
             const spinnerSelector: Selector = this.FindSpinner();
             
@@ -456,9 +455,7 @@ export class Popup<Props extends PopupProps> extends Component<Props & PopupProp
     private ReducePopupSize = () => {
         if (this.state.IsExtended) {
             this.setState({IsExtended: false}, () => {
-                const index = this.props.CssClass.indexOf("PopupMaxSize");
-                if (this.props.CssClass.includes("PopupMaxSize") && index != -1) {
-                    this.props.CssClass.splice(index, 1);
+                if (this.RemoveCssClass("PopupMaxSize")) {
                     this.forceUpdate();
                 }
             });
@@ -524,9 +521,7 @@ export class Popup<Props extends PopupProps> extends Component<Props & PopupProp
     private StopMoving = (event: Event) => {
         if (!this.state.IsExtended) {
             this.setState({IsInMove: false, TouchMovePoint: new Point(0, 0)}, () => {
-                const index = this.props.CssClass.indexOf("PopupMove");
-                if (this.props.CssClass.includes("PopupMove") && index != -1) {
-                    this.props.CssClass.splice(index, 1);
+                if (this.RemoveCssClass("PopupMove")) {
                     this.forceUpdate();
                 }
             });

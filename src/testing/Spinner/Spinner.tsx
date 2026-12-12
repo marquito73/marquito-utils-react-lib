@@ -9,7 +9,7 @@ export const TestSpinner = (spinnerIcon: string) => {
         SpinnerIconColor: "red",
         Id: "spinnerTest",
         Name: "spinnerTest",
-        CssClass: new Array(),
+        CssClass: new Set<string>(),
         Attributes: new Map(),
         Events: new Map()
     };

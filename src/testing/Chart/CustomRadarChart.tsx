@@ -64,7 +64,7 @@ export const TestRadarChart = () => {
       RadarTypes: radarTypes,
       Id: "radarChart",
       Name: "",
-      CssClass: new Array(),
+      CssClass: new Set<string>(),
       Attributes: new Map(),
       Events: new Map(),
       LabelColor: "gray",

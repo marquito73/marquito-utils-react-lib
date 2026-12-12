@@ -8,17 +8,9 @@ export const TestTextBox = (value: string, placeHolder: string) => {
     const txtProps: TextBoxProps = {
         Value: value,
         PlaceHolder: placeHolder,
-        ReadOnly: false,
-        SpellCheck: true,
         Id: "txtTest" + value,
         Name: "txtTest",
-        CssClass: new Array(),
-        Attributes: new Map(),
-        Events: new Map(),
         Type: "text",
-        HasBorder: false,
-        BackgroundColor: "",
-        BrightnessWhenHoverFocus: false,
     };
 
     return (

@@ -14,7 +14,7 @@ extends Component<Props & ChartProps, {}> {
     protected DefaultMargin: number = 40;
     
     render() {
-        this.props.CssClass.push("Chart-React");
+        this.AddCssClass("Chart-React");
 
         return (
             <div

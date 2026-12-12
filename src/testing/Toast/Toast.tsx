@@ -7,7 +7,7 @@ export const TestToastManager = () => {
     const toastManagerProps: ToastManagerProps = {
         Id: "toastManager",
         Name: "toastManager",
-        CssClass: new Array(),
+        CssClass: new Set<string>(),
         Attributes: new Map(),
         Events: new Map()
     };

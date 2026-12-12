@@ -16,7 +16,7 @@ export const TestDatePicker = (date: Date, onChangeCallback: Function) => {
         Language: EnumLang.FR,
         Id: "txtDate",
         Name: "txtDate",
-        CssClass: new Array(),
+        CssClass: new Set<string>(),
         Attributes: new Map(),
         Events: events,
         HasBorder: false,

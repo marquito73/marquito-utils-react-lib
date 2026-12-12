@@ -85,7 +85,7 @@ export default class App extends React.Component<{}, {}> {
             IconColor: "blue",
             Id: "iTest",
             Name: "iTest",
-            CssClass: new Array(),
+            CssClass: new Set<string>(),
             Attributes: new Map(),
             Events: new Map(),
             IconSize: 15
@@ -224,7 +224,7 @@ export default class App extends React.Component<{}, {}> {
             OpenInNewTab: false,
             Id: "btnOkPopup",
             Name: "btnOkPopup",
-            CssClass: new Array(),
+            CssClass: new Set<string>(),
             Attributes: new Map(),
             Events: new Map(),
         };
@@ -239,7 +239,7 @@ export default class App extends React.Component<{}, {}> {
             OpenInNewTab: false,
             Id: "btnCancelPopup",
             Name: "btnCancelPopup",
-            CssClass: new Array(),
+            CssClass: new Set<string>(),
             Attributes: new Map(),
             Events: new Map(),
         };
@@ -254,7 +254,7 @@ export default class App extends React.Component<{}, {}> {
             OpenInNewTab: false,
             Id: "btnValidatePopup",
             Name: "btnValidatePopup",
-            CssClass: new Array(),
+            CssClass: new Set<string>(),
             Attributes: new Map(),
             Events: new Map(),
         };
@@ -269,7 +269,7 @@ export default class App extends React.Component<{}, {}> {
             ContentUrl: "",
             Id: "popupTest",
             Name: "popupTest",
-            CssClass: new Array(),
+            CssClass: new Set<string>(),
             Attributes: new Map(),
             Events: new Map(),
             ReloadEachTimeOpened: false,

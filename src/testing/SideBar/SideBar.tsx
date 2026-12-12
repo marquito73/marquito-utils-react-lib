@@ -27,7 +27,7 @@ export const TestSideBar = () => {
         BackgroundColor: "rgba(0, 0, 0, 0.2)",
         Id: "sidebarTest",
         Name: "sidebarTest",
-        CssClass: new Array(),
+        CssClass: new Set<string>(),
         Attributes: new Map(),
         Events: new Map(),
         EntryColor: "black",

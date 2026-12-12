@@ -13,12 +13,12 @@ export interface CountryListBoxProps extends ContentBoxProps {
 export class CountryListBox<Props extends CountryListBoxProps> 
 extends ContentBox<Props & CountryListBoxProps> {
     render() {
-        this.props.CssClass.push("CountryListBox-React");
+        this.AddCssClass("CountryListBox-React");
 
         this.SetCountryOptions();
 
         this.props.Options.forEach(option => {
-            option.Events.set(EnumEvent.Click, (optionProps: OptionProps) => {
+            option.Events?.set(EnumEvent.Click, (optionProps: OptionProps) => {
                 // New summary
                 const values: Array<string> = new Array<string>();
                 values.push(`[${optionProps.Value}] ${optionProps.Caption}`)
@@ -46,7 +46,7 @@ extends ContentBox<Props & CountryListBoxProps> {
                 CheckType: EnumInputType.Country,
                 Id: `opt${isoCode[0]}`,
                 Name: `opt${isoCode[0]}`,
-                CssClass: new Array(),
+                CssClass: new Set<string>(),
                 Attributes: new Map(),
                 Events: new Map()
             };

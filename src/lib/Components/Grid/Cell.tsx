@@ -20,7 +20,7 @@ export class Cell<Props extends CellProps> extends Component<Props & CellProps, 
         super(props);
         this.AddCssClass("GridCell-React");
         this.AddCssClass(`grid_content_${EnumContentType[this.props.CellType].toLowerCase()}`);
-        this.props.Attributes.set("colNumber", Utils.GetAsString(this.props.ColNumber));
+        this.props.Attributes?.set("colNumber", Utils.GetAsString(this.props.ColNumber));
     }
 
     render() {
@@ -77,7 +77,7 @@ export class Cell<Props extends CellProps> extends Component<Props & CellProps, 
             SpellCheck: false,
             Id: "txt" + this.GetCellExtensionId(),
             Name: "txt" + this.GetCellExtensionName(),
-            CssClass: new Array(),
+            CssClass: new Set<string>(),
             Attributes: new Map(),
             Events: new Map(),
             Type: "text",
@@ -99,7 +99,7 @@ export class Cell<Props extends CellProps> extends Component<Props & CellProps, 
             Type: "checkbox",
             Id: "chk" + this.GetCellExtensionId(),
             Name: "chk" + this.GetCellExtensionName(),
-            CssClass: new Array(),
+            CssClass: new Set<string>(),
             Attributes: new Map(),
             Events: new Map()
         }
@@ -118,7 +118,7 @@ export class Cell<Props extends CellProps> extends Component<Props & CellProps, 
             Language: EnumLang.FR,
             Id: "dp" + this.GetCellExtensionId(),
             Name: "dp" + this.GetCellExtensionName(),
-            CssClass: new Array(),
+            CssClass: new Set<string>(),
             Attributes: new Map(),
             Events: new Map(),
             HasBorder: true,
@@ -140,7 +140,7 @@ export class Cell<Props extends CellProps> extends Component<Props & CellProps, 
             For: "",
             Id: "lbl" + this.GetCellExtensionId(),
             Name: "lbl" + this.GetCellExtensionName(),
-            CssClass: new Array(),
+            CssClass: new Set<string>(),
             Attributes: new Map(),
             Events: new Map()
         }

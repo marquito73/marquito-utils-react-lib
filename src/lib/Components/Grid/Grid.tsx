@@ -95,7 +95,7 @@ export class Grid<Props extends GridProps> extends Component<Props & GridProps, 
             TextSize: 13,
             Id: this.props.Id + "PaginationLabel",
             Name: this.props.Name + "PaginationLabel",
-            CssClass: new Array("GridPagination"),
+            CssClass: new Set("GridPagination"),
             Attributes: new Map(),
             Events: new Map()
         }

@@ -56,7 +56,7 @@ export class FileInput<Props extends FileInputProps> extends Component<Props & F
             For: "",
             Id: `lblFileInput_${this.props.Id}`,
             Name: `lblFileInput_${this.props.Id}`,
-            CssClass: new Array(),
+            CssClass: new Set<string>(),
             Attributes: new Map(),
             Events: new Map()
         }

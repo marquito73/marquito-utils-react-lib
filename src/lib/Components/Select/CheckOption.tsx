@@ -11,7 +11,7 @@ extends Option<Props & OptionProps> {
         return component;
     }
     render() {
-        this.props.CssClass.push("CheckOption-React");
+        this.AddCssClass("CheckOption-React");
 
         return (
             super.render()

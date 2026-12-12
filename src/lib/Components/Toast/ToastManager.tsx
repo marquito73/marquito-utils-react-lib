@@ -102,8 +102,7 @@ extends Component<Props & ToastManagerProps, ToastManagerState> {
     }
 
     private GetTitleLabel = (title: string, type: EnumToastType) => {
-        const cssClass = new Array();
-        cssClass.push("toastTitle");
+        const cssClass = new Set(["toastTitle"]);
         const titleProps: LabelProps = {
             Text: title,
             For: "",
@@ -123,8 +122,7 @@ extends Component<Props & ToastManagerProps, ToastManagerState> {
     }
 
     private GetMessageLabel = (message: string, type: EnumToastType) => {
-        const cssClass = new Array();
-        cssClass.push("toastMessage");
+        const cssClass = new Set(["toastMessage"]);
         const titleProps: LabelProps = {
             Text: message,
             For: "",
@@ -156,7 +154,7 @@ extends Component<Props & ToastManagerProps, ToastManagerState> {
             OpenInNewTab: false,
             Id: `${this.props.Id}ToastCloseButton${guidKey}`,
             Name: "",
-            CssClass: new Array(),
+            CssClass: new Set<string>(),
             Attributes: new Map(),
             Events: events,
             IconSize: 15,

@@ -7,18 +7,10 @@ export const TestTextArea = (value: string, placeHolder: string) => {
     const taProps: TextAreaProps = {
         Value: value,
         PlaceHolder: placeHolder,
-        ReadOnly: false,
-        SpellCheck: true,
         CanHorizontallyResize: false,
         CanVerticalResize: true,
         Id: "taTest",
         Name: "taTest",
-        CssClass: new Array(),
-        Attributes: new Map(),
-        Events: new Map(),
-        HasBorder: false,
-        BackgroundColor: "",
-        BrightnessWhenHoverFocus: false,
     };
 
     return (

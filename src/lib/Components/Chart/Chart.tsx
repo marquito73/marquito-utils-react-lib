@@ -22,7 +22,7 @@ extends Component<Props & ChartProps, State & ChartState> {
 	constructor(props: Props & ChartProps, state: State & ChartState) {
         super(props, state);
 		
-		this.props.CssClass.push("Chart-React");
+		this.AddCssClass("Chart-React");
     }
 
     /**
@@ -39,7 +39,7 @@ extends Component<Props & ChartProps, State & ChartState> {
         TextSize: 20,
         Id: `${this.props.Id}Title`,
         Name: `${this.props.Name}Title`,
-        CssClass: new Array(),
+        CssClass: new Set<string>(),
         Attributes: new Map(),
         Events: new Map(),
       };

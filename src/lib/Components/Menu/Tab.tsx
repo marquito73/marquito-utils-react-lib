@@ -11,7 +11,7 @@ export interface TabProps extends ButtonProps {
 
 export class Tab<Props extends TabProps> extends Button<Props & TabProps> {
     render() {
-        this.props.CssClass.push("Tab-React");
+        this.AddCssClass("Tab-React");
 
         const cssStyles: CSS.Properties = {};
         if (this.props.BoldCaption) {
@@ -24,7 +24,7 @@ export class Tab<Props extends TabProps> extends Button<Props & TabProps> {
             cssStyles.fontSize = this.props.CaptionSize + "px";
         }
 
-        this.props.Events.set(EnumEvent.Click, this.HandleClick);
+        this.props.Events?.set(EnumEvent.Click, this.HandleClick);
 
         return (
             <div
@@ -49,7 +49,7 @@ export class Tab<Props extends TabProps> extends Button<Props & TabProps> {
             OpenInNewTab: this.props.OpenInNewTab,
             Id: this.props.Id + "Tab",
             Name: this.props.Name + "Tab",
-            CssClass: new Array(),
+            CssClass: new Set<string>(),
             Attributes: new Map(),
             Events: this.props.Events
         }

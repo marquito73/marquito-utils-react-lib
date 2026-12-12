@@ -20,7 +20,7 @@ export const TestTabs = (tabsContainerId: string, captions: Array<string>, event
             OpenInNewTab: false,
             Id: "tabTest" + i,
             Name: "tabTest",
-            CssClass: new Array(),
+            CssClass: new Set<string>(),
             Attributes: new Map(),
             Events: new Map()
         }
@@ -32,7 +32,7 @@ export const TestTabs = (tabsContainerId: string, captions: Array<string>, event
         Tabs: tabProps,
         Id: "tabsTest",
         Name: "tabsTest",
-        CssClass: new Array(),
+        CssClass: new Set<string>(),
         Attributes: new Map(),
         Events: new Map()
     }

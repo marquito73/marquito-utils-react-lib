@@ -60,7 +60,7 @@ export class Button<Props extends ButtonProps> extends AbstractButton<Props & Bu
             TextSize: this.props.CaptionSize,
             Id: this.props.Id + "Label",
             Name: this.props.Name + "Label",
-            CssClass: new Array(),
+            CssClass: new Set<string>(),
             Attributes: new Map(),
             Events: new Map()
         }

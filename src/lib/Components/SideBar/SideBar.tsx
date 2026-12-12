@@ -92,7 +92,7 @@ extends Component<Props & SideBarProps, SideBarState> {
             TitleType: EnumTitleType.H1,
             Id: `${this.GetOwnId()}_Title`,
             Name: `${this.GetOwnId()}_Title`,
-            CssClass: new Array(),
+            CssClass: new Set<string>(),
             Attributes: new Map(),
             Events: new Map(),
         };
@@ -139,7 +139,7 @@ extends Component<Props & SideBarProps, SideBarState> {
             IconSize: 20,
             Id: `${entry.EntryKey}_entryIcon`,
             Name: `${entry.EntryKey}_entryIcon`,
-            CssClass: new Array(),
+            CssClass: new Set<string>(),
             Attributes: new Map(),
             Events: new Map(),
         };
@@ -154,15 +154,14 @@ extends Component<Props & SideBarProps, SideBarState> {
             TextSize: 12,
             Id: `${entry.EntryKey}_entryLabel`,
             Name: `${entry.EntryKey}_entryLabel`,
-            CssClass: new Array(),
+            CssClass: new Set<string>(),
             Attributes: new Map(),
             Events: new Map(),
         };
     }
 
     private GetEntryChevronIconProps = (entry: MenuEntry): IconProps => {
-        const cssClass: Array<string> = new Array();
-        cssClass.push("FoldIcon");
+        const cssClass = new Set(["FoldIcon"]);
 
         return {
             IconClass: "icon-circle-down",

@@ -29,10 +29,10 @@ export interface ChipProps extends LabelProps {
 export class Chip<Props extends ChipProps> extends Label<Props & ChipProps> {
 	constructor(props: Props & ChipProps) {
         super(props);
-		this.props.CssClass.push("Chip-React");
+		this.AddCssClass("Chip-React");
 		
 		if (this.props.HasBorder) {
-			this.props.CssClass.push("hasBorder");
+			this.AddCssClass("hasBorder");
 		}
     }
 
@@ -67,7 +67,7 @@ export class Chip<Props extends ChipProps> extends Label<Props & ChipProps> {
 			TextSize: this.props.TextSize,
 			Id: `${this.props.Id}Label`,
 			Name: `${this.props.Name}Label`,
-			CssClass: new Array(),
+			CssClass: new Set<string>(),
 			Attributes: new Map(),
 			Events: new Map(),
 		};

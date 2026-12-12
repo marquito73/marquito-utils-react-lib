@@ -32,10 +32,10 @@ extends Component<Props & ProgressBarProps, ProgressBarState> {
         this.state = {
             PercentValue: this.props.Percent
         }
-		this.props.CssClass.push("ProgressBar-React");
+		this.AddCssClass("ProgressBar-React");
 
 		if (this.props.HideValue) {
-			this.props.CssClass.push("HiddenValue");
+			this.AddCssClass("HiddenValue");
 		}
     }
 

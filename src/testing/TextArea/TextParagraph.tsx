@@ -7,7 +7,7 @@ export const TestTextParagraph = (value: string) => {
     const tbProps: TextParagraphProps = {
         Id: "tpParagraph",
         Name: "tpParagraph",
-        CssClass: new Array(),
+        CssClass: new Set<string>(),
         Attributes: new Map(),
         Events: new Map(),
         Text: value,

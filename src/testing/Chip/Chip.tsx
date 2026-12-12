@@ -14,7 +14,7 @@ export const TestChip = (chipColor: string) => {
         TextSize: 12,
         Id: "chipTest",
         Name: "chipTest",
-        CssClass: new Array(),
+        CssClass: new Set<string>(),
         Attributes: new Map(),
         Events: new Map(),
     };

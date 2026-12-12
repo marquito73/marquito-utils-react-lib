@@ -15,13 +15,13 @@ export interface IconButtonProps extends AbstractButtonProps {
 export class IconButton<Props extends IconButtonProps> extends AbstractButton<Props & IconButtonProps> {
 	constructor(props: Props & IconButtonProps) {
 		super(props);
-		this.props.CssClass.push("IconButton-React");
+		this.AddCssClass("IconButton-React");
 	}
     render() {
         return (
             <div
                 id={this.GetOwnContainerId()}
-				className={this.GetOwnCssClassWithOthers(["IconButton-React"])}
+				className={this.GetOwnCssClass()}
             >
                 <a
                     title={this.props.Caption}
@@ -43,7 +43,7 @@ export class IconButton<Props extends IconButtonProps> extends AbstractButton<Pr
             IconColor: this.props.IconColor,
             Id: this.props.Id + "Icon",
             Name: this.props.Name + "Icon",
-            CssClass: new Array(),
+            CssClass: new Set<string>(),
             Attributes: new Map(),
             Events: new Map(),
             IconSize: this.props.IconSize,

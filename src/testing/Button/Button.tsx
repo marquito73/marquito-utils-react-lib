@@ -18,7 +18,7 @@ export const TestButton = (id: string, caption: string, captionColor: string, ba
         OpenInNewTab: openInNewTab,
         Id: id,
         Name: id,
-        CssClass: new Array(),
+        CssClass: new Set<string>(),
         Attributes: new Map(),
         Events: events
     };

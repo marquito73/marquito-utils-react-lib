@@ -9,7 +9,7 @@ export const TestFileInput = () => {
         TextToDisplaySize: 20,
         Id: "fileInputTest",
         Name: "fileInputTest",
-        CssClass: new Array(),
+        CssClass: new Set<string>(),
         Attributes: new Map(),
         Events: new Map(),
         AuthorizedFileExtensions: new Array(),

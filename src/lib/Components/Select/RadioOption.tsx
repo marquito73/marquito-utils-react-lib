@@ -11,7 +11,7 @@ extends Option<Props & OptionProps> {
         return component;
     }
     render() {
-        this.props.CssClass.push("RadioOption-React");
+        this.AddCssClass("RadioOption-React");
 
         return (
             super.render()

@@ -12,6 +12,9 @@ export interface IconProps extends ComponentProps {
 export class Icon<Props extends IconProps> extends Component<Props & IconProps, {}> {
 	constructor(props: Props & IconProps) {
 		super(props);
+
+		this.AddCssClass("Icon-React");
+		this.AddCssClass(this.props.IconClass);
 	}
 
 	render() {
@@ -24,7 +27,7 @@ export class Icon<Props extends IconProps> extends Component<Props & IconProps, 
 			<div 
 				id={this.GetOwnContainerId()} 
 				{...this.props.Attributes}
-				className={this.GetOwnCssClassWithOthers(["Icon-React", this.props.IconClass])}
+				className={this.GetOwnCssClass()}
                 style={cssStyles}
 			/>
 		);

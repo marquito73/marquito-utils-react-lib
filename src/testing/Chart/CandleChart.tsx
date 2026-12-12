@@ -109,7 +109,7 @@ export const TestCandleChart = () => {
         Data: data,
         Id: "candleChart",
         Name: "",
-        CssClass: new Array(),
+        CssClass: new Set<string>(),
         Attributes: new Map(),
         Events: new Map(),
         LabelColor: "gray",

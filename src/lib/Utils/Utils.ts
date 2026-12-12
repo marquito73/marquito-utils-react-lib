@@ -135,6 +135,10 @@ export class Utils {
                 if (value.length == 0) {
                     result = new Array();
                 }
+			} else if (value instanceof Set) {
+                if (value.size == 0) {
+                    result = new Set();
+                }
 			} else {
                 if (Object.keys(value).length == 0) {
                     result = new Map();

@@ -9,7 +9,7 @@ export interface LineChartProps extends ChartProps {
 export class LineChart<Props extends LineChartProps> extends Chart<Props & LineChartProps> {
 
 	render() {
-        this.props.CssClass.push("LineChart-React");
+        this.AddCssClass("LineChart-React");
 
         return (
             super.render()

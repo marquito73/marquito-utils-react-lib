@@ -19,7 +19,7 @@ export const TestLineChart = () => {
         Height: 150,
         Id: "chartTest",
         Name: "chartTest",
-        CssClass: new Array(),
+        CssClass: new Set<string>(),
         Attributes: new Map(),
         Events: new Map()
     };

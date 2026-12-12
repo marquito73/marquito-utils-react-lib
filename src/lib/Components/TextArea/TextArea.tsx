@@ -14,35 +14,35 @@ export interface TextAreaProps extends ComponentProps {
 	/**
 	 * Placeholder of textbox
 	 * */
-	PlaceHolder: string,
+	PlaceHolder?: string,
 	/**
 	 * Textbox is readonly ?
 	 */
-	ReadOnly: boolean,
+	ReadOnly?: boolean,
 	/**
 	 * Check spelling ?
 	 */
-	SpellCheck: boolean,
+	SpellCheck?: boolean,
 	/**
 	 * TextArea can be resized horizontally ?
 	 */
-    CanHorizontallyResize: boolean,
+    CanHorizontallyResize?: boolean,
 	/**
 	 * TextArea can be resized verticaly ?
 	 */
-    CanVerticalResize: boolean,
+    CanVerticalResize?: boolean,
 	/**
 	 * The component has a border ?
 	 */
-	HasBorder: boolean,
+	HasBorder?: boolean,
 	/**
 	 * The component's background color
 	 */
-	BackgroundColor: string,
+	BackgroundColor?: string,
 	/**
 	 * Add minor brightness effect when component is hovered / focused ?
 	 */
-	BrightnessWhenHoverFocus: boolean,
+	BrightnessWhenHoverFocus?: boolean,
 }
 
 export interface TextAreaState extends ComponentState {
@@ -59,18 +59,18 @@ export class TextArea<Props extends TextAreaProps> extends Component<Props & Tex
             Value: Utils.IsNull(this.props.Value) ? "" : this.props.Value
         }
 		this.AddCssClass("TextArea-React");
-        if (this.props.CanHorizontallyResize) {
+        if (this.props.CanHorizontallyResize ?? false) {
             this.AddCssClass("horizontalResizeEnabled");
         }
-        if (this.props.CanVerticalResize) {
+        if (this.props.CanVerticalResize ?? false) {
             this.AddCssClass("verticalResizeEnabled");
         }
 
-        if (!this.props.HasBorder) {
+        if (!(this.props.HasBorder ?? true)) {
             this.AddCssClass("WithoutBorder");
         }
 
-        if (this.props.BrightnessWhenHoverFocus) {
+        if (this.props.BrightnessWhenHoverFocus ?? false) {
             this.AddCssClass("BrightnessWhenHoverFocus");
         }
 	}
@@ -88,9 +88,9 @@ export class TextArea<Props extends TextAreaProps> extends Component<Props & Tex
 				<textarea
 					id={this.props.Id} 
 					value={this.state.Value}
-					placeholder={this.props.PlaceHolder}
-					readOnly={this.props.ReadOnly}
-					spellCheck={this.props.SpellCheck}
+					placeholder={this.props.PlaceHolder ?? ""}
+					readOnly={this.props.ReadOnly ?? false}
+					spellCheck={this.props.SpellCheck ?? true}
 					style={cssStyles}
 					onChange={this.HandleTextAreaChange}
 				/>

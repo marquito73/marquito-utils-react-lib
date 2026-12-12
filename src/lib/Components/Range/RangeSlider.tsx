@@ -24,7 +24,7 @@ export interface RangeSliderProps extends ComponentProps {
 export class RangeSlider<Props extends RangeSliderProps> extends Component<Props & RangeSliderProps, {}> {
 	constructor(props: Props & RangeSliderProps) {
 		super(props);
-		this.props.CssClass.push("RangeSlider-React");
+		this.AddCssClass("RangeSlider-React");
 	}
     render() {
 

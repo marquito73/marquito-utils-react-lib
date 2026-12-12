@@ -16,9 +16,6 @@ export const TestRadioListBox = (selecteds: Array<boolean>, values: Array<string
             CheckType: EnumInputType.Radio,
             Id: `optRbTest${i}`,
             Name: `optRbTest`,
-            CssClass: new Array(),
-            Attributes: new Map(),
-            Events: new Map()
         }
 
         optionsProps.push(optionProps);
@@ -31,9 +28,6 @@ export const TestRadioListBox = (selecteds: Array<boolean>, values: Array<string
         PlaceHolder: "Placeholder radiolistbox",
         Id: "crbTest",
         Name: "crbTest",
-        CssClass: new Array(),
-        Attributes: new Map(),
-        Events: new Map()
     }
 
     return (

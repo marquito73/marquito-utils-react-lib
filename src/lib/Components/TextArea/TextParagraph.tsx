@@ -109,12 +109,12 @@ export class TextParagraph<Props extends TextParagraphProps> extends Component<P
 			OpenInNewTab: false,
 			Id: `${this.GetOwnId()}ViewMoreButton`,
 			Name: `${this.GetOwnId()}ViewMoreButton`,
-			CssClass: new Array(),
+			CssClass: new Set<string>(),
 			Attributes: new Map(),
 			Events: new Map()
 		};
 
-		viewMoreProps.Events.set(EnumEvent.Click, () => {
+		viewMoreProps.Events?.set(EnumEvent.Click, () => {
 			if (!this.state.ViewMoreState) {
 				this.AddCssClass("ViewAllContent");
 				this.setState({
@@ -131,7 +131,7 @@ export class TextParagraph<Props extends TextParagraphProps> extends Component<P
 		});
 		
 		if (!this.props.HasViewMoreButton) {
-			viewMoreProps.CssClass.push("hidden");
+			viewMoreProps.CssClass?.add("hidden");
 		}
 
 		return (

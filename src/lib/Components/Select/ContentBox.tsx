@@ -7,34 +7,47 @@ import { EnumEvent } from "../../Enums";
 import "./css/ContentBox.scss";
 
 export interface ContentBoxProps extends ComponentProps {
-    IsEditable: boolean,
+    /**
+     * Is the content box editable?
+     */
+    IsEditable?: boolean,
+    /**
+     * Options available in the content box
+     */
     Options: Array<OptionProps>,
+    /**
+     * Selected value in the content box
+     */
     SelectedValue: string,
-    PlaceHolder: string,
+    /**
+     * Place holder text for the content box
+     */
+    PlaceHolder?: string,
 	/**
 	 * The component has a border ?
 	 */
-	HasBorder: boolean,
+	HasBorder?: boolean,
 	/**
 	 * The component's background color
 	 */
-	BackgroundColor: string,
+	BackgroundColor?: string,
 }
 
 export abstract class ContentBox<Props extends ContentBoxProps> 
 extends Component<Props & ContentBoxProps, {}> {
 	constructor(props: Props & ContentBoxProps) {
 		super(props);
+        
 		this.AddCssClass("ContentBox-React");
 
-        if (!this.props.HasBorder) {
+        if (!(this.props.HasBorder ?? true)) {
             this.AddCssClass("WithoutBorder");
         }
 	}
     render() {
         const cssStyles: CSS.Properties = {};
         if (Utils.IsNotEmpty(this.props.BackgroundColor)) {
-            cssStyles.backgroundColor = this.props.BackgroundColor;
+            cssStyles.backgroundColor = this.props.BackgroundColor ?? "";
         }
 
         const valuesChecked: Array<string> = this.GetOptions()
@@ -50,7 +63,7 @@ extends Component<Props & ContentBoxProps, {}> {
                 <input
                     id={`${this.props.Id}Input`}
                     readOnly
-                    placeholder={this.props.PlaceHolder}
+                    placeholder={this.props.PlaceHolder ?? ""}
                     onClick={this.HandleInputClick}
                     onMouseLeave={this.HandleMouseLeave}
                     value={this.GetValuesSummary(valuesChecked)}
@@ -118,7 +131,7 @@ extends Component<Props & ContentBoxProps, {}> {
     private GetSelectOptions = () => {
         const cssStyles: CSS.Properties = {};
         if (Utils.IsNotEmpty(this.props.BackgroundColor)) {
-            cssStyles.backgroundColor = this.props.BackgroundColor;
+            cssStyles.backgroundColor = this.props.BackgroundColor ?? "";
         }
         return (
             <div

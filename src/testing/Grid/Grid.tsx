@@ -13,7 +13,7 @@ export const TestGrid = () => {
             CheckMode: EnumCheckMode.Default,
             Id: "colTest" + colNum,
             Name: "colTest",
-            CssClass: new Array(),
+            CssClass: new Set<string>(),
             Attributes: new Map(),
             Events: new Map()
         }
@@ -27,7 +27,7 @@ export const TestGrid = () => {
             RowNumber: rowNum,
             Id: "rowTest" + rowNum,
             Name: "rowTest",
-            CssClass: new Array(),
+            CssClass: new Set<string>(),
             Attributes: new Map(),
             Events: new Map()
         }
@@ -45,7 +45,7 @@ export const TestGrid = () => {
             CellType: column.ColType,
             Id: `cellTest_${column.ColNumber}_${rowNum}`,
             Name: "cellTest",
-            CssClass: new Array(),
+            CssClass: new Set<string>(),
             Attributes: new Map(),
             Events: new Map()
         }
@@ -107,7 +107,7 @@ export const TestGrid = () => {
         TotalOfRows: 40,
         Id: "gridTest",
         Name: "gridTest",
-        CssClass: new Array(),
+        CssClass: new Set<string>(),
         Attributes: new Map(),
         Events: new Map()
     };

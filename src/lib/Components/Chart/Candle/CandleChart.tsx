@@ -58,7 +58,7 @@ extends SyncFusionChart<Props & CandleChartProps, State & CandleChartState> {
     constructor(props: Props & CandleChartProps, state: State & CandleChartState) {
         super(props, state);
         
-        this.props.CssClass.push("CandleChart-React");
+        this.AddCssClass("CandleChart-React");
 
         const lastCandle: Candle = this.props.Data[this.props.Data.length - 1];
 
@@ -215,12 +215,12 @@ extends SyncFusionChart<Props & CandleChartProps, State & CandleChartState> {
             OpenInNewTab: false,
             Id: `${this.GetOwnId()}_${period}`,
             Name: `${this.GetOwnId()}_${period}`,
-            CssClass: new Array(),
+            CssClass: new Set<string>(),
             Attributes: new Map(),
             Events: new Map()
         };
         
-        periodButtonProps.Events.set(EnumEvent.Click, this.GetPeriodButtonClickMethod(period));
+        periodButtonProps.Events?.set(EnumEvent.Click, this.GetPeriodButtonClickMethod(period));
         
         return (
             <Button key={period} {...periodButtonProps}/>
@@ -265,7 +265,7 @@ extends SyncFusionChart<Props & CandleChartProps, State & CandleChartState> {
             TextSize: 15,
             Id: `${this.GetOwnId()}_price`,
             Name: `${this.GetOwnId()}_price`,
-            CssClass: new Array(),
+            CssClass: new Set<string>(),
             Attributes: new Map(),
             Events: new Map()
         };

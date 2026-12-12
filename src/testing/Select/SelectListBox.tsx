@@ -16,9 +16,6 @@ export const TestSelectListBox = (selecteds: Array<boolean>, values: Array<strin
             CheckType: EnumInputType.Select,
             Id: `optSlTest${i}`,
             Name: `optSlTest`,
-            CssClass: new Array(),
-            Attributes: new Map(),
-            Events: new Map()
         }
 
         optionsProps.push(optionProps);
@@ -31,9 +28,6 @@ export const TestSelectListBox = (selecteds: Array<boolean>, values: Array<strin
         PlaceHolder: "Placeholder selectlistbox",
         Id: "slbTest",
         Name: "slbTest",
-        CssClass: new Array(),
-        Attributes: new Map(),
-        Events: new Map()
     }
 
     return (

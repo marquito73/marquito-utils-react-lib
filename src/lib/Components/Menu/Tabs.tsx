@@ -11,9 +11,13 @@ export interface TabsProps extends ComponentProps {
 }
 
 export class Tabs<Props extends TabsProps> extends Component<Props & TabsProps, {}> {
-    render() {
-        this.props.CssClass.push("Tabs-React");
+    constructor(props: Props & TabsProps) {
+        super(props);
 
+        this.AddCssClass("Tabs-React");
+    }
+
+    render() {
         return (
             <nav
                 id={this.GetOwnContainerId()}
@@ -30,7 +34,7 @@ export class Tabs<Props extends TabsProps> extends Component<Props & TabsProps, 
         return (
             this.props.Tabs.map((tabProps) => {
                 if (isFirst) {
-                    tabProps.CssClass.push("active");
+                    tabProps = {...tabProps, CssClass: new Set([...(tabProps.CssClass ?? []), "active"])};
                 }
                 isFirst = false;
                 return this.GetTab(tabProps);

@@ -20,15 +20,15 @@ import "./css/Component.scss"
 	/**
 	 * Css class of the component
 	 */
-	CssClass: Array<string>,
+	CssClass?: Set<string>,
 	/**
 	 * Attributes of the component
 	 */
-	Attributes: Map<string, string>,
+	Attributes?: Map<string, string>,
 	/**
 	 * Events of the component
 	 */
-	Events: Map<EnumEvent, Function>
+	Events?: Map<EnumEvent, Function>
 }
 
 /**
@@ -43,6 +43,8 @@ export interface ComponentState {
  * */
 export abstract class Component<Props extends ComponentProps, State extends ComponentState>
 	extends React.Component<Props & ComponentProps, State & ComponentState> {
+
+	private internalCssClasses: Set<string> = new Set(this.props.CssClass ?? []);
 
 	componentDidMount() {
         new Selector("html")
@@ -69,7 +71,7 @@ export abstract class Component<Props extends ComponentProps, State extends Comp
 
 	protected ExecuteFunction = (eventKey: EnumEvent, eventData?: object) => {
 		return () => {
-			const eventFunction: Function | undefined = this.props.Events.get(eventKey);
+			const eventFunction: Function | undefined = this.props.Events?.get(eventKey);
 			if (Utils.IsNotNull(eventFunction)) {
 				eventFunction?.(this.props, this.state, eventData);
 			}
@@ -91,7 +93,7 @@ export abstract class Component<Props extends ComponentProps, State extends Comp
 	protected GetConstructedAttributes = () => {
 		const sbAttributes: StringBuilder = new StringBuilder(" ");
 
-		this.props.Attributes.forEach((value: string, key: string) => {
+		this.props.Attributes?.forEach((value: string, key: string) => {
 			sbAttributes.Append(this.GetConstructedAttribute(key, value));
 		});
 
@@ -103,39 +105,37 @@ export abstract class Component<Props extends ComponentProps, State extends Comp
 	}
 
 	protected GetOwnCssClass = () => {
-		return this.GetCssClass(this.props.CssClass);
+		return this.GetCssClass(this.GetOwnCssClasses());
 	}
 
-	protected GetOwnCssClassWithOthers = (cssClass: Array<string>) => {
-		return this.GetCssClass(this.props.CssClass.concat(cssClass));
+	protected GetOwnCssClasses = (): Array<string> => {
+		return Array.from(this.internalCssClasses);
+	}
+
+	protected HasCssClass = (cssClass: string): boolean => {
+		return this.internalCssClasses.has(cssClass);
 	}
 
 	protected GetCssClass = (cssClass: Array<string>) => {
 		const sbCssClass: StringBuilder = new StringBuilder(" ");
 
-		cssClass.forEach(sbCssClass.Append);
+		cssClass?.forEach(sbCssClass.Append);
 
 		return sbCssClass.ToString();
 	}
 
 	protected AddCssClass = (cssClass: string) => {
-		let classAdded: boolean = false;
-		if (!this.props.CssClass.includes(cssClass)) {
-			this.props.CssClass.push(cssClass);
-			classAdded = true;
-		}
+		const classAdded = !this.HasCssClass(cssClass);
+		this.internalCssClasses.add(cssClass);
 		return classAdded;
 	}
 
 	protected RemoveCssClass = (cssClass: string) => {
-		const index = this.props.CssClass.indexOf(cssClass);
-        if (this.props.CssClass.includes(cssClass) && index != -1) {
-            this.props.CssClass.splice(index);
-		}
+		return this.internalCssClasses.delete(cssClass);
 	}
 
 	protected GetOwnCssAttribute = () => {
-		return this.GetCssAttribute(this.props.CssClass);
+		return this.GetCssAttribute(this.GetOwnCssClasses());
 	}
 
 	protected GetCssAttribute = (cssClass: Array<string>) => {

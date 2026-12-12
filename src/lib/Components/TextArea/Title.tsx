@@ -41,7 +41,7 @@ export class Title<Props extends TitleProps> extends Component<Props & TitleProp
             cssStyles.fontSize = this.props.TextSize + "px";
         }
 
-		this.props.CssClass.push("Title-React");
+		this.AddCssClass("Title-React");
 		
 		return (
 			<div 
