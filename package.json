@@ -1,6 +1,6 @@
 {
   "name": "@marquito73/marquito-utils-react-lib",
-  "version": "0.1.323",
+  "version": "0.1.324",
   "description": "Marquito React component library",
   "scripts": {
     "build": "rimraf ./dist && rollup -c",
@@ -30,7 +30,7 @@
     "sass": "^1.43.5",
     "sass-loader": "^12.3.0",
     "style-loader": "^3.3.1",
-    "typescript": "^4.9.3"
+    "typescript": "^5.9.3"
   },
   "peerDependencies": {
     "date-fns": "^2.29.3",
