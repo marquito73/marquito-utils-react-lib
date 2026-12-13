@@ -1,7 +1,7 @@
 import React from "react";
 
 import { Button, ButtonProps } from "../Button";
-import { EnumEvent } from "../../Enums";
+import { ButtonVariant, EnumEvent } from "../../Enums";
 import CSS from 'csstype';
 import { Selector, Utils } from "../../Utils";
 
@@ -39,6 +39,7 @@ export class Tab<Props extends TabProps> extends Button<Props & TabProps> {
 
     private GetButton = () => {
         const btnProps: ButtonProps = {
+            Variant: ButtonVariant.Ghost,
             Caption: this.props.Caption,
             BoldCaption: this.props.BoldCaption,
             CaptionColor: this.props.CaptionColor,

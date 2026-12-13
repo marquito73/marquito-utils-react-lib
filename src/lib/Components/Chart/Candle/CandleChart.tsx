@@ -10,7 +10,7 @@ import { AxesDirective, AxisDirective, CandleSeries, Category, ChartComponent, C
 import "./css/CandleChart.scss";
 import { Label, LabelProps } from "../../TextArea";
 import { Button, ButtonProps } from "../../Button";
-import { EnumEvent, EnumToastType } from "../../../Enums";
+import { ButtonSize, ButtonVariant, EnumEvent, EnumToastType } from "../../../Enums";
 import { ResultContent } from "../../../Utils/ResultContent";
 import { SyncFusionChart, SyncFusionChartProps, SyncFusionChartState } from "../SyncFusion/SyncFusionChart";
 
@@ -205,6 +205,8 @@ extends SyncFusionChart<Props & CandleChartProps, State & CandleChartState> {
 
     private GetPeriodButton = (period: string) => {
         const periodButtonProps: ButtonProps = {
+            Variant: ButtonVariant.Outline,
+            Size: ButtonSize.Small,
             BoldCaption: false,
             CaptionColor: "",
             BackgroundColor: "",

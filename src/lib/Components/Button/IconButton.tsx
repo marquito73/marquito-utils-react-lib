@@ -21,14 +21,14 @@ export class IconButton<Props extends IconButtonProps> extends AbstractButton<Pr
         return (
             <div
                 id={this.GetOwnContainerId()}
-				className={this.GetOwnCssClass()}
+				className={this.IsDisabled() ? `${this.GetOwnCssClass()} disabled` : this.GetOwnCssClass()}
             >
                 <a
                     title={this.props.Caption}
-                    href={this.GetLink()}
-                    rel="noopener noreferrer"
+                    href={this.IsInactive() ? undefined : this.GetLink()}
+                    rel={this.GetRel()}
                     target={this.GetTarget()}
-                    onClick={this.ExecuteFunction(EnumEvent.Click)}
+                    onClick={this.OnButtonClick}
                     onMouseEnter={this.ExecuteFunction(EnumEvent.MouseEnter)}
                 >
                     {this.GetButtonIcon()}

@@ -1,3 +1,5 @@
+export * from "./ButtonSize";
+export * from "./ButtonVariant";
 export * from "./EnumCheckMode";
 export * from "./EnumContentType";
 export * from "./EnumEvent";

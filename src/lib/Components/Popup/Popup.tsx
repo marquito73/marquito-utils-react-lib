@@ -1,5 +1,5 @@
 import * as React from "react";
-import { EnumEvent, EnumTitleType, EnumToastType } from "../../Enums";
+import { ButtonVariant, EnumEvent, EnumTitleType, EnumToastType } from "../../Enums";
 import {Component, ComponentProps, ComponentState} from "../Component";
 import CSS from 'csstype';
 import "./css/Popup.scss";
@@ -373,6 +373,9 @@ export class Popup<Props extends PopupProps> extends Component<Props & PopupProp
 
             buttonProps.BoldCaption = true;
 
+            if (buttonProps.Variant === undefined) {
+                buttonProps.Variant = ButtonVariant.Outline;
+            }
             buttonProps.CaptionColor = this.props.MainStyleColor;
             
             buttonProps.Events?.set(EnumEvent.Click, this.GetActionMethodCall(buttonUrl));

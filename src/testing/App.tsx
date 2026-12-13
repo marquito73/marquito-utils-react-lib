@@ -4,7 +4,7 @@ import { TestCheckBox } from "./Select/CheckBox";
 import { TestRadioBox } from "./Select/RadioBox";
 import { TestGrid } from "./Grid/Grid";
 import { ButtonProps, DatePickerProps, DatePickerState, Icon, IconProps, Popup, PopupProps, Selector, SerializeUtils, Tabs, Utils } from "../lib";
-import { TestButton } from "./Button/Button";
+import { TestButton, TestButtonShowcase } from "./Button/Button";
 import { TestIconButton } from "./Button/IconButton";
 import { EnumEvent, EnumToastType } from "../lib/Enums";
 import { TestTabs } from "./Menu/Tabs";
@@ -340,6 +340,9 @@ export default class App extends React.Component<{}, {}> {
                         <div id="Button">
                             <div id="button">
                                 <this.getTestButton/>
+                            </div>
+                            <div id="buttonshowcase">
+                                <TestButtonShowcase/>
                             </div>
                             <div id="iconbutton">
                                 <this.getTestIconButton/>

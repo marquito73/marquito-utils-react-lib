@@ -5,7 +5,7 @@ import CSS from 'csstype';
 
 import "./css/TextParagraph.scss";
 import { Button, ButtonProps } from "../Button";
-import { EnumEvent } from "../../Enums";
+import { ButtonVariant, EnumEvent } from "../../Enums";
 
 export interface TextParagraphProps extends ComponentProps {
 	/**
@@ -99,6 +99,7 @@ export class TextParagraph<Props extends TextParagraphProps> extends Component<P
 
 	private GetViewMoreButton = () => {
 		const viewMoreProps: ButtonProps = {
+			Variant: ButtonVariant.Ghost,
 			BoldCaption: true,
 			CaptionColor: this.props.ViewMoreButtonColor,
 			BackgroundColor: "none",
