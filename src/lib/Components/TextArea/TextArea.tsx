@@ -43,6 +43,10 @@ export interface TextAreaProps extends ComponentProps {
 	 * Add minor brightness effect when component is hovered / focused ?
 	 */
 	BrightnessWhenHoverFocus?: boolean,
+	/**
+	 * Maximum length of the textbox value
+	 */
+	MaxLength?: number,
 }
 
 export interface TextAreaState extends ComponentState {
@@ -93,6 +97,7 @@ export class TextArea<Props extends TextAreaProps> extends Component<Props & Tex
 					spellCheck={this.props.SpellCheck ?? true}
 					style={cssStyles}
 					onChange={this.HandleTextAreaChange}
+					maxLength={this.props.MaxLength ?? undefined}
 				/>
 			</div>
         );
