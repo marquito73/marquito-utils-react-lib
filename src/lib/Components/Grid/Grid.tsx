@@ -13,7 +13,8 @@ export interface GridProps extends ComponentProps {
     RootUrl: string,
     Columns: Array<ColumnProps>,
     Rows: Array<RowProps>,
-    TotalOfRows: number
+    TotalOfRows: number,
+    LoadedLabel: string
 }
 
 export interface GridState extends ComponentState {
@@ -88,7 +89,7 @@ export class Grid<Props extends GridProps> extends Component<Props & GridProps, 
 
     private GetFooter = () => {
         const lblPaginationProps: LabelProps = {
-            Text: `${this.props.Rows.length} / ${this.props.TotalOfRows} loaded`,
+            Text: `${this.props.Rows.length} / ${this.props.TotalOfRows} ${this.props.LoadedLabel}`,
             For: "",
             BoldText: false,
             TextColor: "",

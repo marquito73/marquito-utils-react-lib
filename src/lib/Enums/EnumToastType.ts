@@ -3,4 +3,5 @@ export enum EnumToastType {
     Info,
     Warning,
     Error,
+    Success,
 }

@@ -113,6 +113,14 @@
             background-color: rgba(255, 0, 0, 0.8);
         }
     }
+
+    > .Toast-React.Success {
+        background-color: rgba(0, 200, 0, 0.5) !important;
+
+        > .ToastDuration {
+            background-color: rgba(0, 200, 0, 0.8);
+        }
+    }
 }
 
 @keyframes animates-new-toast {

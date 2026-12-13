@@ -109,7 +109,8 @@ export const TestGrid = () => {
         Name: "gridTest",
         CssClass: new Set<string>(),
         Attributes: new Map(),
-        Events: new Map()
+        Events: new Map(),
+        LoadedLabel: "loaded"
     };
 
     return (
