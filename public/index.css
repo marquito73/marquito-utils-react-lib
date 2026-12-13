@@ -1,53 +1,176 @@
-@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 
-#root * {
-    /* font-family: roboto; */
-    font-family: roboto, sans-serif;
+:root {
+    --test-accent: #2196f3;
+    --test-accent-soft: rgba(33, 150, 243, 0.12);
+    --test-bg: #f4f6fb;
+    --test-surface: #ffffff;
+    --test-surface-alt: #f9fafc;
+    --test-border: #e3e8ef;
+    --test-text: #1f2937;
+    --test-muted: #6b7280;
+    --test-radius: 16px;
+    --test-shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 4px 16px rgba(16, 24, 40, 0.06);
 }
 
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--test-bg);
+    color: var(--test-text);
+}
+
+#root * {
+    font-family: 'Inter', roboto, sans-serif;
+}
+
+/* Header */
+
 #root > div > h1 {
+    margin: 0;
+    padding: 2rem 1rem 0.25rem;
     text-align: center;
+    font-size: 1.9rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    background: linear-gradient(90deg, #2196f3, #7c4dff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+#root > div > .subtitle {
+    margin: 0;
+    padding-bottom: 1rem;
+    text-align: center;
+    color: var(--test-muted);
+    font-size: 0.95rem;
 }
 
 #testing {
     display: flex;
     flex-direction: column;
-    flex-wrap: wrap;
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 0 1.5rem 3rem;
 }
 
+/* Tabs bar */
+
 #testing > #tabsbar {
+    position: sticky;
+    top: 0.5rem;
+    z-index: 10;
     align-self: center;
+    max-width: 100%;
+    margin: 0.5rem 0 1.5rem;
+    padding: 0.4rem;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--test-border);
+    border-radius: 24px;
+    box-shadow: var(--test-shadow);
 }
+
+#testing > #tabsbar .Tabs-React {
+    flex-wrap: wrap;
+    justify-content: center;
+    column-gap: 0.25rem;
+    row-gap: 0.25rem;
+}
+
+#testing > #tabsbar .Tabs-React > .Tab-React > .Button-React {
+    padding: 0.4rem 1rem !important;
+    border-radius: 999px !important;
+    color: var(--test-muted) !important;
+    font-size: 0.9rem !important;
+    font-weight: 500 !important;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+#testing > #tabsbar .Tabs-React > .Tab-React > .Button-React::after {
+    display: none;
+}
+
+#testing > #tabsbar .Tabs-React > .Tab-React > .Button-React:hover {
+    background: var(--test-accent-soft) !important;
+    color: var(--test-accent) !important;
+}
+
+#testing > #tabsbar .Tabs-React > .Tab-React.active > .Button-React {
+    background: var(--test-accent) !important;
+    color: #ffffff !important;
+}
+
+/* Content: one card per component family */
 
 #testing > #content {
     display: flex;
-    flex-direction: row;
-    flex-wrap: wrap;
+    flex-direction: column;
+    gap: 1.5rem;
 }
 
 #testing > #content > *:not(.ToastManager-React) {
     display: flex;
     flex-direction: row;
     flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 1rem;
 
-    margin: 0.5rem;
-    padding: 0.5rem;
-    border-width: 5px;
-    border-color: cornflowerblue;
-    border-style: dashed;
+    padding: 1.25rem 1.5rem 1.5rem;
+    background: var(--test-surface);
+    border: 1px solid var(--test-border);
+    border-radius: var(--test-radius);
+    box-shadow: var(--test-shadow);
 }
+
+#testing > #content > *:not(.ToastManager-React)::before {
+    content: attr(id);
+    flex: 0 0 100%;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--test-border);
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--test-text);
+}
+
+/* Individual component tests */
 
 #testing > #content > *:not(.ToastManager-React) > * {
-    margin: 0.5rem;
-    padding: 0.5rem;
-    border-width: 5px;
-    border-color: cornflowerblue;
-    border-style: dashed;
+    min-width: 220px;
+    padding: 0.75rem 1rem 1rem;
+    background: var(--test-surface-alt);
+    border: 1px solid var(--test-border);
+    border-radius: 12px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
+
+#testing > #content > *:not(.ToastManager-React) > *:hover {
+    border-color: var(--test-accent);
+    box-shadow: 0 0 0 3px var(--test-accent-soft);
+}
+
+#testing > #content > *:not(.ToastManager-React) > *::before {
+    content: attr(id);
+    display: block;
+    margin-bottom: 0.75rem;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--test-muted);
+}
+
+/* Size constraints needed by some components */
 
 #testing > #content #gridTest_cnt {
     height: 10rem;
     width: 500px;
+    max-width: 100%;
 }
 
 #testing > #content > #Popup > #popup {
@@ -58,6 +181,7 @@
 
 #testing > #content > #Chart > * > * {
     width: 600px;
+    max-width: 100%;
     height: 250px;
 }
 

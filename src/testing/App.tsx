@@ -99,7 +99,7 @@ export default class App extends React.Component<{}, {}> {
     // Tabs
     private getTestTabs = () => {
         const captions: Array<string> = new Array("All", "Component", "Button", "Grid", "Select", "TextArea", "Chip", 
-            "Progress", "Range", "Chart", "Popup");
+            "Progress", "Range", "Chart", "Popup", "FileInput", "Spinner", "SideBar");
         const events: Array<Function> = captions.map(caption => {
             return this.tabsTest(caption);
         });
@@ -332,6 +332,7 @@ export default class App extends React.Component<{}, {}> {
         return (
             <div>
                 <h1>View for testing components</h1>
+                <p className="subtitle">Marquito React component library playground</p>
                 <div id="testing">
                     <div id="tabsbar">
                         <this.getTestTabs/>
