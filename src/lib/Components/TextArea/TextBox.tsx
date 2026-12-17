@@ -43,6 +43,10 @@ export interface TextBoxProps extends ComponentProps {
 	 * Maximum length of the textbox value
 	 */
 	MaxLength?: number,
+	/**
+	 * Hint for the virtual keyboard type
+	 */
+	InputMode?: React.HTMLAttributes<HTMLInputElement>["inputMode"],
 }
 
 export interface TextBoxState extends ComponentState {
@@ -87,6 +91,7 @@ export class TextBox<Props extends TextBoxProps> extends Component<Props & TextB
 					readOnly={this.props.ReadOnly ?? false}
 					spellCheck={this.props.SpellCheck ?? true}
 					type={this.props.Type}
+					inputMode={this.props.InputMode ?? "text"}
 					maxLength={this.props.MaxLength ?? undefined}
 					style={cssStyles}
 					onChange={this.HandleTextBoxChange} 

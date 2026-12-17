@@ -45,7 +45,8 @@ export interface ButtonProps extends AbstractButtonProps {
     /**
      * Override the caption size (in px)
      */
-    CaptionSize?: number
+    CaptionSize?: number,
+    IsSubmit?: boolean,
 }
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
@@ -98,7 +99,7 @@ export class Button<Props extends ButtonProps> extends AbstractButton<Props & Bu
         return (
             <button
                 {...commonProps}
-                type="button"
+                type={this.props.IsSubmit ? "submit" : "button"}
                 disabled={this.IsDisabled()}
             >
                 {this.GetButtonContent()}
