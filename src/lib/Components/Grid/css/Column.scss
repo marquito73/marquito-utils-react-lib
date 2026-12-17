@@ -24,11 +24,11 @@
             background-color: #cbd2de;
             transition: background-color 0.2s, top 0.2s, bottom 0.2s;
         }
-    }
 
-    > .resizer:hover::after {
-        top: 10%;
-        bottom: 10%;
-        background-color: var(--grid-accent, #2196f3);
+        &:is(:hover,:active)::after {
+            top: 10%;
+            bottom: 10%;
+            background-color: var(--grid-accent, #2196f3);
+        }
     }
 }
