@@ -36,7 +36,7 @@ extends CheckRadioBox<Props & CheckRadioBoxProps> {
     private ToggleClick = (event: React.MouseEvent<HTMLDivElement>) => {
         const countryBox: Selector = new Selector(event.currentTarget).Closest(".CountryListBox-React");
 
-        this.ExecuteFunction(EnumEvent.Click)();
+        this.ExecuteFunction(EnumEvent.Click)(event);
     }
 
     private GetCountryInput = () => {

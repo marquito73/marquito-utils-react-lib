@@ -64,4 +64,6 @@ export enum EnumEvent {
     ComponentWillUnmounted,
     OpenPopup,
     AjaxReturn,
+    KeyDown,
+    Resize,
 }

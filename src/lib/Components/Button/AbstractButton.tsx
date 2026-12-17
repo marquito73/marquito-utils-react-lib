@@ -65,7 +65,7 @@ export abstract class AbstractButton<Props extends AbstractButtonProps> extends 
             event.preventDefault();
             event.stopPropagation();
         } else {
-            this.ExecuteFunction(EnumEvent.Click)();
+            this.ExecuteFunction(EnumEvent.Click)(event);
         }
     }
 }

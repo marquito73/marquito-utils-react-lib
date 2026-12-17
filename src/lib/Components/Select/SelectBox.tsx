@@ -36,6 +36,6 @@ extends CheckRadioBox<Props & CheckRadioBoxProps> {
         // A select closes its list once a value is chosen
         new Selector(event.currentTarget).Closest(".ContentBoxOptions").RemoveClass("opened");
 
-        this.ExecuteFunction(EnumEvent.Click)();
+        this.ExecuteFunction(EnumEvent.Click)(event);
     }
 }

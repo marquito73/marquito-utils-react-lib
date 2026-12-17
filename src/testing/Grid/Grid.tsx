@@ -1,6 +1,6 @@
 import React from "react";
 import { Grid, GridProps, RowProps, ColumnProps, CellProps } from "../../lib";
-import { EnumCheckMode, EnumContentType } from "../../lib/Enums";
+import { EnumCheckMode, EnumContentType, ButtonVariant } from "../../lib/Enums";
 
 export const TestGrid = () => {
     const getGridColumn = (caption: string, colNum: number, colType: EnumContentType) => {
@@ -99,6 +99,11 @@ export const TestGrid = () => {
     rows.push(getGridRow(4, cells));
 
     const gridProps: GridProps = {
+        RowActions: [
+            { Id: "edit", Name: "edit", Caption: "Edit", IconClass: "icon-pencil", OnClick: (row) => console.log("Edit", row.RowNumber) },
+            { Id: "view", Name: "view", Caption: "View", IconClass: "icon-eye", OnClick: (row) => console.log("View", row.RowNumber) },
+            { Id: "delete", Name: "delete", Caption: "Delete", IconClass: "icon-bin", Variant: ButtonVariant.Danger, OnClick: (row) => console.log("Delete", row.RowNumber) },
+        ],
         RowsToLoadEachTime: 10,
         UseInfiniteScroll: true,
         RootUrl: "https://localhost:7143",

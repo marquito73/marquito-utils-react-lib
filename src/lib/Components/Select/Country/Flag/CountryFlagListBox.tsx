@@ -133,7 +133,7 @@ extends Component<Props & CountryFlagListBoxProps, CountryFlagListBoxState> {
     private OnOptionClick = (event: React.MouseEvent<HTMLDivElement>) => {
         const countryCode: string = new Selector(event.currentTarget).GetAttribute("data-countrycode");
         this.setState({SelectedFlagValue: countryCode}, () => {
-            this.ExecuteFunction(EnumEvent.Change)();
+            this.ExecuteFunction(EnumEvent.Change)(event);
             this.forceUpdate();
         });
     }

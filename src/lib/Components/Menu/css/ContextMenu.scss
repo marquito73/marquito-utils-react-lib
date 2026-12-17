@@ -1,0 +1,39 @@
+.ContextMenu-React {
+    position: fixed;
+    z-index: 10000;
+    box-sizing: border-box;
+    min-width: 10rem;
+    max-width: 20rem;
+    padding: 0.3rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    background-color: var(--marquito-background-color, #ffffff);
+    color: var(--marquito-text, #2d3748);
+    border: 1px solid var(--marquito-border-color, #e3e8ef);
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(16, 24, 40, 0.2), 0 2px 6px rgba(16, 24, 40, 0.1);
+    font-size: 14px;
+    animation: ContextMenuAppear 0.1s ease-out;
+
+    > .ContextMenuItem.Button-React {
+        border-radius: 6px;
+
+        > .Button-Content {
+            justify-content: flex-start;
+            padding: 0 0.7rem;
+        }
+    }
+}
+
+@keyframes ContextMenuAppear {
+    from {
+        opacity: 0;
+        transform: translateY(-4px) scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}

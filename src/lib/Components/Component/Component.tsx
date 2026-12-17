@@ -70,10 +70,10 @@ export abstract class Component<Props extends ComponentProps, State extends Comp
     }
 
 	protected ExecuteFunction = (eventKey: EnumEvent, eventData?: object) => {
-		return () => {
+		return (nativeEvent?: unknown) => {
 			const eventFunction: Function | undefined = this.props.Events?.get(eventKey);
 			if (Utils.IsNotNull(eventFunction)) {
-				eventFunction?.(this.props, this.state, eventData);
+				eventFunction?.(this.props, this.state, eventData, nativeEvent);
 			}
 		}
 	}

@@ -2,25 +2,59 @@ import React from "react";
 import { AjaxUtils, Selector, StringBuilder, Utils } from "../../Utils";
 import { Component, ComponentProps, ComponentState } from "../Component";
 import { Column, ColumnProps } from "./Column";
-import { Row, RowProps } from "./Row";
+import { Row, RowProps, GridRowAction } from "./Row";
 import "./css/Grid.scss";
 import { CellProps } from "./Cell";
 import { Label, LabelProps } from "../TextArea";
 
+/**
+ * Grid component for displaying tabular data with support for infinite scroll and row actions.
+ */
 export interface GridProps extends ComponentProps {
+    /**
+     * Number of rows to load each time when using infinite scroll.
+     */
     RowsToLoadEachTime: number,
+    /**
+     * Whether to use infinite scroll for loading rows.
+     */
     UseInfiniteScroll: boolean,
+    /**
+     * The root URL for fetching grid data via AJAX.
+     */
     RootUrl: string,
+    /**
+     * The columns to display in the grid.
+     */
     Columns: Array<ColumnProps>,
+    /**
+     * The rows to display in the grid.
+     */
     Rows: Array<RowProps>,
+    /**
+     * Total number of rows available in the grid.
+     */
     TotalOfRows: number,
-    LoadedLabel: string
+    /**
+     * Label to display for loaded rows.
+     */
+    LoadedLabel: string,
+    /**
+     * Actions of the frozen left column. The column is displayed only when at least one action is defined
+     */
+    RowActions?: Array<GridRowAction>
 }
 
+/**
+ * State for the grid component, including whether AJAX is being used for data fetching.
+ */
 export interface GridState extends ComponentState {
     AjaxIsUsed: boolean,
 }
 
+/**
+ * Grid component for displaying tabular data with support for infinite scroll and row actions.
+ */
 export class Grid<Props extends GridProps> extends Component<Props & GridProps, GridState> {
     constructor(props: Props & GridProps, state: Props & GridState) {
 		super(props);
@@ -57,6 +91,7 @@ export class Grid<Props extends GridProps> extends Component<Props & GridProps, 
                 className="GridHeader"
             >
                 <tr className="GridRow-React">
+                    {this.props.RowActions?.length ? <th className="GridActionsColumn"/> : null}
                     {
                         this.props.Columns.map((column) => {
                             return (
@@ -79,7 +114,7 @@ export class Grid<Props extends GridProps> extends Component<Props & GridProps, 
                 {
                     this.props.Rows.map((row) => {
                         return (
-                            <Row {...row} key={row.Id}/>
+                            <Row {...row} Actions={this.props.RowActions} key={row.Id}/>
                         );
                     })
                 }
