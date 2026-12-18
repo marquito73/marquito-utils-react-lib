@@ -9,6 +9,8 @@
 .IconButton-React > a {
     text-decoration: none;
     cursor: pointer;
+    display: flex;
+    justify-content: center;
 }
 
 .IconButton-React > a > .Icon-React {
