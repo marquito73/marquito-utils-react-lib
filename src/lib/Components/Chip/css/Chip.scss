@@ -1,21 +1,172 @@
 .Chip-React {
-    transition: filter 0.3s, transform 0.3s;
+    --chip-color: #4f46e5;
+    --chip-bg: color-mix(in srgb, var(--chip-color) 12%, transparent);
+    --chip-fg: var(--chip-color);
+    --chip-border: color-mix(in srgb, var(--chip-color) 25%, transparent);
+    --chip-height: 28px;
+    --chip-px: 0.75rem;
+    --chip-gap: 0.375rem;
+    --chip-font-size: 0.8rem;
+    --chip-font-weight: 500;
+
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--chip-gap);
+    box-sizing: border-box;
+    max-width: 100%;
+    height: var(--chip-height);
+    padding: 0 var(--chip-px);
+    border: 1px solid transparent;
     border-radius: 25px;
-    padding-top: 5px;
-    padding-bottom: 5px;
-    padding-left: 10px;
-    padding-right: 10px;
-    max-width: fit-content;
-    box-shadow: -2px 3px 5px black;
+    background: var(--chip-bg);
+    color: var(--chip-fg);
+    font-family: inherit;
+    font-size: var(--chip-font-size);
+    font-weight: var(--chip-font-weight);
+    line-height: 1;
+    white-space: nowrap;
+    user-select: none;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease,
+        box-shadow 0.2s ease, transform 0.15s ease;
+
+    // Variants
+    &.Chip-filled {
+        --chip-bg: var(--chip-color);
+        --chip-fg: #ffffff;
+    }
+
+    &.Chip-outline {
+        --chip-bg: transparent;
+        --chip-border: color-mix(in srgb, var(--chip-color) 55%, transparent);
+
+        border-color: var(--chip-border);
+    }
+
+    &.hasBorder {
+        border-color: var(--chip-border);
+    }
+
+    // Sizes
+    &.Chip-sm {
+        --chip-height: 20px;
+        --chip-px: 0.5rem;
+        --chip-gap: 0.25rem;
+        --chip-font-size: 0.75rem;
+    }
+
+    &.Chip-lg {
+        --chip-height: 35px;
+        --chip-px: 1rem;
+        --chip-gap: 0.5rem;
+        --chip-font-size: 0.94rem;
+    }
+
+    // States
+    &.Chip-clickable {
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+
+        &:hover {
+            background: color-mix(in srgb, var(--chip-bg), currentColor 10%);
+        }
+
+        &:active {
+            transform: scale(0.95);
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--chip-color);
+            outline-offset: 2px;
+        }
+    }
+
+    &.Chip-selected {
+        --chip-bg: var(--chip-color);
+        --chip-fg: #ffffff;
+
+        box-shadow: 0 1px 3px color-mix(in srgb, var(--chip-color) 45%, transparent);
+    }
+
+    &.Chip-disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+
+    // Content
+    > .Chip-Label {
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    > .Icon-React {
+        display: inline-flex;
+        flex: none;
+        align-items: center;
+        justify-content: center;
+        line-height: 1;
+    }
+
+    > .Chip-Dot {
+        flex: none;
+        width: 0.5em;
+        height: 0.5em;
+        border-radius: 50%;
+        background: currentColor;
+    }
+
+    > .Chip-Remove {
+        display: inline-flex;
+        flex: none;
+        align-items: center;
+        justify-content: center;
+        margin: 0 calc(var(--chip-px) * -0.4) 0 0;
+        border-radius: 50%;
+        opacity: 0.7;
+        transition: background-color 0.2s ease, opacity 0.2s ease;
+
+        &:hover:not(.disabled) {
+            background: color-mix(in srgb, currentColor 20%, transparent);
+            opacity: 1;
+        }
+
+        > button {
+            align-items: center;
+            width: 1.35em;
+            height: 1.35em;
+            border-radius: 50%;
+            font: inherit;
+        }
+
+        > button:focus-visible {
+            outline: 2px solid currentColor;
+            outline-offset: 1px;
+        }
+
+        &.disabled {
+            cursor: not-allowed;
+        }
+
+        > button > .Icon-React {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: auto;
+            height: auto;
+            line-height: 1;
+
+            &:hover {
+                background: transparent;
+                filter: none;
+            }
+        }
+    }
 }
 
-.Chip-React.hasBorder {
-    border-width: 0.13rem;
-    border-style: solid;
-    border-color: rgba(128,128,128,0.4);
-}
-
-.Chip-React:hover {
-    filter: brightness(1.2);
-    transform: scale(1.1);
+@media (prefers-reduced-motion: reduce) {
+    .Chip-React,
+    .Chip-Remove {
+        transition: none;
+    }
 }

@@ -1,5 +1,7 @@
 export * from "./ButtonSize";
 export * from "./ButtonVariant";
+export * from "./ChipSize";
+export * from "./ChipVariant";
 export * from "./EnumCheckMode";
 export * from "./EnumContentType";
 export * from "./EnumEvent";

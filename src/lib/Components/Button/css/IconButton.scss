@@ -1,33 +1,42 @@
 .IconButton-React {
     height: fit-content;
-}
 
-.IconButton-React.disabled {
-    pointer-events: none;
-}
+    &.disabled {
+        pointer-events: none;
 
-.IconButton-React > a {
-    text-decoration: none;
-    cursor: pointer;
-    display: flex;
-    justify-content: center;
-}
+        > a > .Icon-React,
+        > button > .Icon-React {
+            filter: contrast(0);
+        }
+    }
 
-.IconButton-React > a > .Icon-React {
-    transition : filter 0.3s, background-color 0.3s;
-    background-color: transparent;
-    border-radius: 15px;
-    width: 29px;
-    height: 29px;
-    text-align: center;
-    align-content: flex-end;
-}
+    > button {
+        padding: 0;
+        border: 0;
+        background: transparent;
+        color: inherit;
+    }
 
-.IconButton-React.disabled > a > .Icon-React {
-    filter: contrast(0);
-}
+    > a, 
+    > button {
+        text-decoration: none;
+        cursor: pointer;
+        display: flex;
+        justify-content: center;
 
-.IconButton-React > a > .Icon-React:hover {
-    filter: brightness(0.8);
-    background-color: rgba(138, 138, 138, 0.3);
+        > .Icon-React {
+            transition : filter 0.3s, background-color 0.3s;
+            background-color: transparent;
+            border-radius: 15px;
+            width: 29px;
+            height: 29px;
+            text-align: center;
+            align-content: flex-end;
+
+            &:hover {
+                filter: brightness(0.8);
+                background-color: rgba(138, 138, 138, 0.3);
+            }
+        }
+    }
 }

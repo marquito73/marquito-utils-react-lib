@@ -16,7 +16,7 @@ import { TestProgressBar } from "./Progress/ProgressBar";
 import { TestTextArea } from "./TextArea/TextArea";
 import { TestTextParagraph } from "./TextArea/TextParagraph";
 import { TestRangeSlider } from "./Range/RangeSlider";
-import { TestChip } from "./Chip/Chip";
+import { TestChip, TestChipShowcase } from "./Chip/Chip";
 import { TestCountryListBox } from "./Select/CountryListBox";
 import { TestCountryFlagListBox } from "./Select/CountryFlagListBox";
 import { TestRadarChart } from "./Chart/CustomRadarChart";
@@ -400,6 +400,9 @@ export default class App extends React.Component<{}, {}> {
                         <div id="Chip">
                             <div id="chip">
                                 <this.getTestChip/>
+                            </div>
+                            <div id="chipshowcase">
+                                <TestChipShowcase/>
                             </div>
                         </div>
                         <div id="Progress">
