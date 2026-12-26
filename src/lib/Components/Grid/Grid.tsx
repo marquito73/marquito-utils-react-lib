@@ -1,5 +1,5 @@
 import React from "react";
-import { AjaxUtils, Selector, StringBuilder, Utils } from "../../Utils";
+import { FetchUtils, Selector, StringBuilder, Utils } from "../../Utils";
 import { Component, ComponentProps, ComponentState } from "../Component";
 import { Column, ColumnProps } from "./Column";
 import { Row, RowProps, GridRowAction } from "./Row";
@@ -157,8 +157,9 @@ export class Grid<Props extends GridProps> extends Component<Props & GridProps, 
             if ((e.currentTarget.scrollTop + e.currentTarget.offsetHeight) >= e.currentTarget.scrollHeight) {
                 this.setState({AjaxIsUsed: true});
                 try {
+                    // TODO Repair infinite scroll with FetchUtils.PostData
                     // Call ajax of the grid for get next rows
-                    AjaxUtils.PostData(this.props.RootUrl, "Grid/AjxReactGrid", "getNextRows", undefined, {
+                    /*FetchUtils.PostData(this.props.RootUrl, "Grid/AjxReactGrid", "getNextRows", undefined, {
                         _gridId: this.props.Id
                     }, new Array(), (gridData: any) => {
                         if (Utils.IsNotEmpty(gridData.MESSAGE)) {
@@ -187,7 +188,7 @@ export class Grid<Props extends GridProps> extends Component<Props & GridProps, 
                         }
                     }, (error: any) => {
                         console.error(error);
-                    });
+                    });*/
                 } catch (e) {
                     console.error(e);
                 } finally {

@@ -8,17 +8,8 @@ import { SerializeUtils } from "./SerializeUtils";
 import { Selector } from "./Selector";
 import { ResultContent } from "./ResultContent";
 
-export class AjaxUtils {
-    public static PostData = (rootUrl: string, ajaxName: string, ajaxAction: string, form: string | Selector | undefined, parameters: Record<string, any>, filesUpload: Array<File>, 
-        doneCallback: Function, failCallback: Function) => {
-            const url = "/home/ajax";
-
-            const constructedUrl = AjaxUtils.GetAjaxConstructedUrl(rootUrl, url, ajaxName, ajaxAction, parameters);
-            
-            AjaxUtils.PostDataWithUrl(constructedUrl, form, undefined, filesUpload, doneCallback, failCallback);
-    }
-
-    public static PostDataWithUrl = (ajaxUrl: string, form: string | Selector | undefined, parameters: Record<string, any> | undefined, filesUpload: Array<File>, 
+export class FetchUtils {
+    public static PostData = (url: string, form: string | Selector | undefined, parameters: Record<string, any> | undefined, filesUpload: Array<File>, 
         doneCallback: Function | undefined, failCallback: Function | undefined) => {
             // Manage files
             const formData = new FormData();
@@ -53,7 +44,7 @@ export class AjaxUtils {
                 formData.append("parameters", JSON.stringify(dataMap.toJSON()));
             }
             // Need to be replaced by fetch, axios dont work on application use webpack and this library
-            fetch(ajaxUrl, {
+            fetch(url, {
                 method: "POST",
                 body: formData,
                 redirect: "follow",
@@ -81,22 +72,6 @@ export class AjaxUtils {
                                 Utils.DisplayToast(EnumToastType.Error, jsonResponse.Title, jsonResponse.Message, 5000);
                             }
                         }
-                        if (Utils.IsNotNull(form) && form !== "") {
-                            if (form instanceof Selector) {
-                                form.Trigger(EnumEvent.AjaxReturn, 
-                                    {
-                                        state: jsonResponse.State, 
-                                        response: jsonResponse,
-                                    });
-                            } else {
-                                new Selector(`#${form}`)
-                                .Trigger(EnumEvent.AjaxReturn, 
-                                    {
-                                        state: jsonResponse.State, 
-                                        response: jsonResponse,
-                                    });
-                            }
-                        }
                     } finally {
                         // TODO
                     }
@@ -105,52 +80,40 @@ export class AjaxUtils {
                     try {
                         failCallback?.(error);
                     } catch(err) {
-                        //console.error(`Error happens during Ajax's request : `, err);
-                        Utils.DisplayToast(EnumToastType.Error, "Error happens during Ajax's request", err as string, 5000);
+                        Utils.DisplayToast(EnumToastType.Error, "Error happens during fetch's request", err as string, 5000);
                     }
                 });
     }
-    public static ChangeLanguage = (rootUrl: string, language: string, 
-        failCallback: Function = new Function()) => {
-            const url = "/home/language";
+
+    /**
+     * Change the language of the application.
+     * 
+     * @param language New language to be set
+     * @param failCallback Callback function in case of failure
+     * @param rootUrl Root URL of the application
+     */
+    public static ChangeLanguage = (language: string, failCallback: Function = new Function(), rootUrl = "") => {
+            const url = "/api/Language/ChangeLanguage";
 
             const parameters: Object = {
                 "newLanguage": language,
             };
 
-            const constructedUrl = AjaxUtils.GetConstructedUrl(rootUrl, url, parameters);
+            const constructedUrl = FetchUtils.GetConstructedUrl(rootUrl, url, parameters);
             
-            AjaxUtils.PostDataWithUrl(constructedUrl, "", parameters, new Array(), () => {
+            FetchUtils.PostData(constructedUrl, "", parameters, new Array(), () => {
                 window.location.reload();
             }, failCallback);
     }
 
-    public static GetViewWithUrl = (ajaxUrl: string, doneCallback: Function, failCallback: Function) => {
-        const urlSearchParams = new URLSearchParams(ajaxUrl);
-        // Need to be replaced by fetch, axios dont work on application use webpack and this library
-        fetch(ajaxUrl, {
-            method: "POST",
-            body: JSON.stringify({
-                frag_name: urlSearchParams.get("viewName") as string
-            })
-        })
-            .then((response: Response) => response.text())
-            .then((response) => {
-                try {
-                    doneCallback?.(response);
-                } finally {
-                    // TODO
-                }
-            })
-            .catch((error) => {
-                try {
-                    failCallback?.(error);
-                } catch(err) {
-                    console.error(`Error happens during Ajax's request : `, err);
-                }
-            });
-    }
-
+    /**
+     * Construct a URL with the given root URL, relative URL, and query parameters.
+     * 
+     * @param rootUrl Root URL of the application
+     * @param url Relative URL to be constructed
+     * @param parameters Query parameters to append to the URL
+     * @returns Constructed URL with query parameters appended
+     */
     private static GetConstructedUrl = (rootUrl: string, url: string, parameters: Record<string, any>) => {
         const sbUrl: StringBuilder = new StringBuilder("");
 
@@ -161,22 +124,6 @@ export class AjaxUtils {
             } else {
                 sbUrl.Append("&").Append(key).Append("=").Append(parameters[key]);
             }
-        }
-
-        return sbUrl.ToString();
-    }
-    
-    // Get constructed url for ajax
-    private static GetAjaxConstructedUrl = (rootUrl: string, url: string, ajaxName: string, ajaxAction: string, parameters: Record<string, any>) => {
-        const sbUrl: StringBuilder = new StringBuilder("");
-
-        sbUrl.Append(url).Append("?")
-            .Append("ajax_name").Append("=").Append(ajaxName)
-            .Append("&")
-            .Append("ajax_action").Append("=").Append(ajaxAction);
-            
-        for (const key in parameters) {
-            sbUrl.Append("&").Append(key).Append("=").Append(parameters[key]);
         }
 
         return sbUrl.ToString();

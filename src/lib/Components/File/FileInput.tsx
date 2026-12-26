@@ -3,7 +3,7 @@ import {Component, ComponentProps} from "../Component";
 import { Label, LabelProps } from "../TextArea";
 import CSS from 'csstype';
 import "./css/FileInput.scss";
-import { AjaxUtils, Selector, Utils } from "../../Utils";
+import { FetchUtils, Selector, Utils } from "../../Utils";
 import { EnumEvent, EnumToastType } from "../../Enums";
 import { ResultContent } from "../../Utils/ResultContent";
 
@@ -100,7 +100,7 @@ export class FileInput<Props extends FileInputProps> extends Component<Props & F
     
     private UploadFiles = (files: Array<File>) => {
         if (Utils.IsNotEmpty(this.props.UploadURL) && Utils.IsNotEmpty(files)) {
-            AjaxUtils.PostDataWithUrl(this.props.UploadURL!, undefined, undefined, files, (data: ResultContent) => {
+            FetchUtils.PostData(this.props.UploadURL!, undefined, undefined, files, (data: ResultContent) => {
 
             }, undefined);
         }

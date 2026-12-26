@@ -3,7 +3,7 @@ import { ButtonVariant, EnumEvent, EnumTitleType, EnumToastType } from "../../En
 import {Component, ComponentProps, ComponentState} from "../Component";
 import CSS from 'csstype';
 import "./css/Popup.scss";
-import { AjaxUtils, Point, Selector, SerializeUtils, Utils } from "../../Utils";
+import { FetchUtils, Point, Selector, SerializeUtils, Utils } from "../../Utils";
 import { Button, ButtonProps, IconButton, IconButtonProps } from "../Button";
 import { Title, TitleProps } from "../TextArea";
 import { ResultContent } from "../../Utils/ResultContent";
@@ -337,7 +337,7 @@ export class Popup<Props extends PopupProps> extends Component<Props & PopupProp
                 const iframeForm: Selector = new Selector(`#${props.Id}_cnt`).Closest(".Popup-React").Children(".PopupContent")
                     .Children(".PopupIframe").GetContentDocument().Children("body").Children("form");
     
-                AjaxUtils.PostDataWithUrl(buttonUrl!, iframeForm, undefined, new Array(), this.ClosePopup, (error: any) => {
+                FetchUtils.PostData(buttonUrl!, iframeForm, undefined, new Array(), this.ClosePopup, (error: any) => {
                     let message: string;
                     let title: string = "Error happen when close popup";
     

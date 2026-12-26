@@ -1,6 +1,6 @@
 import * as React from "react";
 import { Candle } from "./Candle";
-import { AjaxUtils, StringBuilder, Utils } from "../../../Utils";
+import { FetchUtils, StringBuilder, Utils } from "../../../Utils";
 import { MarketTrade } from "./MarketTrade";
 import { Browser } from '@syncfusion/ej2-base';
 import { AxesDirective, AxisDirective, CandleSeries, Category, ChartComponent, ChartTheme, ColumnSeries, Crosshair, DateTime, 
@@ -233,7 +233,7 @@ extends SyncFusionChart<Props & CandleChartProps, State & CandleChartState> {
         return (props: ButtonProps) => {
             if (this.state.CurrentPeriod !== this.props.PeriodsAvailable.get(period)!) {
                 if (Utils.IsNotEmpty(this.props.ReloadCandleDataURL)) {
-                    AjaxUtils.PostDataWithUrl(this.props.ReloadCandleDataURL!, undefined, {
+                    FetchUtils.PostData(this.props.ReloadCandleDataURL!, undefined, {
                         Product: this.props.ProductName,
                         Period: period,
                     }, new Array(), (response: ResultContent) => {
@@ -347,7 +347,7 @@ extends SyncFusionChart<Props & CandleChartProps, State & CandleChartState> {
      * Connect to Live Trading signalR hub for prices
      */
     private WaitForNewPrice = () => {
-        AjaxUtils.GetDataFromSignalR(this.props.SignalRHubUrl, this.props.SignalRHubMethodName, (lastMarketTrade: MarketTrade) => {
+        FetchUtils.GetDataFromSignalR(this.props.SignalRHubUrl, this.props.SignalRHubMethodName, (lastMarketTrade: MarketTrade) => {
             const candles: Array<Candle> = this.state.Data;
 
             let lastCandle: Candle = candles[this.state.Data.length - 1];
