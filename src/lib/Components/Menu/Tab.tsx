@@ -6,7 +6,9 @@ import CSS from 'csstype';
 import { Selector, Utils } from "../../Utils";
 
 export interface TabProps extends ButtonProps {
-    OnClick: Function
+    OnClick: Function,
+    /** Controls the active appearance when provided. */
+    IsActive?: boolean,
 }
 
 export class Tab<Props extends TabProps> extends Button<Props & TabProps> {
@@ -26,10 +28,21 @@ export class Tab<Props extends TabProps> extends Button<Props & TabProps> {
 
         this.props.Events?.set(EnumEvent.Click, this.HandleClick);
 
+        const cssClasses = this.GetOwnCssClasses();
+        if (this.props.IsActive !== undefined) {
+            const activeIndex = cssClasses.indexOf("active");
+            if (activeIndex !== -1) {
+                cssClasses.splice(activeIndex, 1);
+            }
+            if (this.props.IsActive) {
+                cssClasses.push("active");
+            }
+        }
+
         return (
             <div
                 id={this.GetOwnContainerId()}
-                className={this.GetOwnCssClass()}
+                className={this.GetCssClass(cssClasses)}
                 style={cssStyles}
             >
                 {this.GetButton()}
@@ -61,9 +74,11 @@ export class Tab<Props extends TabProps> extends Button<Props & TabProps> {
     }
 
     private HandleClick = () => {
-        const tab: Selector = new Selector(`#${this.GetOwnContainerId()}.Tab-React`);
-        tab.Parent().Children("").RemoveClass("active");
-        tab.AddClass("active");
+        if (this.props.IsActive === undefined) {
+            const tab: Selector = new Selector(`#${this.GetOwnContainerId()}.Tab-React`);
+            tab.Parent().Children("").RemoveClass("active");
+            tab.AddClass("active");
+        }
 
         this.props.OnClick();
     }
