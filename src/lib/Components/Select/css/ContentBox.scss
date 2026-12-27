@@ -5,6 +5,7 @@
 // Input
 .ContentBox-React > input {
     width: 100%;
+    box-sizing: border-box;
     height: 20px;
     outline: none;
     background-color: var(--marquito-input-background);
@@ -17,11 +18,6 @@
 
 .ContentBox-React.WithoutBorder > input {
     border-width: 0;
-}
-
-.ContentBox-React > input:hover, 
-.ContentBox-React > input:focus {
-    border-color: deepskyblue;
 }
 
 .ContentBox-React > input {
@@ -40,12 +36,13 @@
 
 // Options
 .ContentBox-React > .ContentBoxOptions {
-    width: calc(100% - 10px);
+    width: 100%;
+    box-sizing: border-box;
     position: absolute;
     transition: max-height 0.3s, padding 0.3s;
     border: 1px solid black;
     // background-color: white;
-    background-color: rgba(white, 0.9);
+    background-color: white;
     overflow-y: overlay;
     max-height: 0;
     display: flex;
@@ -53,7 +50,7 @@
     row-gap: 2px;
     padding-left: 4px;
     padding-right: 4px;
-    border-color: deepskyblue;
+    border-color: var(--marquito-input-border-color-hover);
     border-style: solid;
     border-radius: 5px;
     z-index: 10;

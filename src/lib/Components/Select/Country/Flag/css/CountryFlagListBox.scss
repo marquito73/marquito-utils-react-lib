@@ -1,28 +1,36 @@
 .CountryFlagListBox-React > .SelectedFlag {
-    width: calc(100% - 6px);
+    width: 100%;
+    box-sizing: border-box;
     height: 2rem;
-    border-radius: 5px;
-    border-width: 1px;
-    border-style: solid;
-    border-color: black;
-    transition: border-color 0.3s;
     text-align-last: center;
     overflow: hidden;
+    
+    background-color: var(--marquito-input-background);
+    border-radius: var(--marquito-input-radius);
+    border-width: 1px;
+    border-style: solid;
+    border-color: var(--marquito-input-border-color);
+    transition: var(--marquito-input-transition);
 }
 
-.CountryFlagListBox-React > .SelectedFlag:hover, 
-.CountryFlagListBox-React > .SelectedFlag:focus {
-    border-color: deepskyblue;
-}
+.CountryFlagListBox-React > .SelectedFlag {
+        &:hover {
+            background-color: var(--marquito-input-background-active);
+            border-color: var(--marquito-input-border-color-hover);
+            box-shadow: 0 0 0 1px var(--marquito-input-border-color-hover);
+        }
+
+        &:focus {
+            background-color: var(--marquito-input-background-active);
+            border-color: var(--marquito-input-border-color-focus);
+            box-shadow: 0 0 0 1px var(--marquito-input-border-color-focus);
+        }
+    }
 
 .CountryFlagListBox-React > .SelectedFlag > svg {
     width: 100%;
     height: calc(100% + 4px);
     margin-top: -2px;
-}
-
-.CountryFlagListBox-React > .ContentBoxOptions {
-    width: calc(100% - 14px) !important;
 }
 
 .CountryFlagListBox-React > .ContentBoxOptions::-webkit-scrollbar{

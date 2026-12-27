@@ -1,9 +1,10 @@
-import React, { RefObject, useRef } from "react";
+import React from "react";
 import { Selector, StringBuilder, Utils } from "../../Utils";
 import { Component, ComponentProps } from "../Component/Component";
 import { Option, OptionProps } from "./Option";
 import CSS from 'csstype';
 import { EnumEvent } from "../../Enums";
+import { closeOptionsOnOutsideInteraction } from "./outsideInteraction";
 import "./css/ContentBox.scss";
 
 export interface ContentBoxProps extends ComponentProps {
@@ -35,6 +36,9 @@ export interface ContentBoxProps extends ComponentProps {
 
 export abstract class ContentBox<Props extends ContentBoxProps> 
 extends Component<Props & ContentBoxProps, {}> {
+    private readonly containerRef = React.createRef<HTMLDivElement>();
+    private removeOutsideInteractionListener?: () => void;
+
 	constructor(props: Props & ContentBoxProps) {
 		super(props);
         
@@ -44,6 +48,19 @@ extends Component<Props & ContentBoxProps, {}> {
             this.AddCssClass("WithoutBorder");
         }
 	}
+
+    componentDidMount() {
+        super.componentDidMount();
+        if (this.containerRef.current) {
+            this.removeOutsideInteractionListener = closeOptionsOnOutsideInteraction(this.containerRef.current);
+        }
+    }
+
+    componentWillUnmount() {
+        this.removeOutsideInteractionListener?.();
+        super.componentWillUnmount();
+    }
+
     render() {
         const cssStyles: CSS.Properties = {};
         if (Utils.IsNotEmpty(this.props.BackgroundColor)) {
@@ -57,6 +74,7 @@ extends Component<Props & ContentBoxProps, {}> {
         return(
             <div
                 id={this.GetContainerId(this.props.Id)}
+                ref={this.containerRef}
                 className={this.GetOwnCssClass()}
                 onChange={this.HandleChange}
             >
@@ -65,7 +83,6 @@ extends Component<Props & ContentBoxProps, {}> {
                     readOnly
                     placeholder={this.props.PlaceHolder ?? ""}
                     onClick={this.HandleInputClick}
-                    onMouseLeave={this.HandleMouseLeave}
                     value={this.GetValuesSummary(valuesChecked)}
 					style={cssStyles}
                 />
@@ -137,7 +154,6 @@ extends Component<Props & ContentBoxProps, {}> {
             <div
                 id={`${this.props.Id}_options`}
                 className="ContentBoxOptions"
-                onMouseLeave={this.HandleMouseLeave}
                 style={cssStyles}
             >
                 {
@@ -155,14 +171,4 @@ extends Component<Props & ContentBoxProps, {}> {
         return this.props.Options;
     }
 
-    private HandleMouseLeave = (event: React.MouseEvent<HTMLInputElement>) => {
-        const contentBox: Selector = new Selector(event.currentTarget).Closest(".ContentBox-React");
-
-        const summary: Selector = contentBox.Children("input:hover");
-        const options: Selector = contentBox.Children(".ContentBoxOptions:hover");
-
-        if (summary.Count() == 0 && options.Count() == 0) {
-            contentBox.Children(".ContentBoxOptions").RemoveClass("opened");
-        }
-    }
 }

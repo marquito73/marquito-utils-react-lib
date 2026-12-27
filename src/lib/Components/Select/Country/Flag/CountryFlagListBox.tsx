@@ -1,12 +1,13 @@
-import React, { RefObject, useRef } from "react";
+import React from "react";
 import { hasFlag } from "country-flag-icons";
 import { countries } from "countries-list";
-import { Option, OptionProps } from "../../Option";
+import { OptionProps } from "../../Option";
 import { EnumEvent, EnumInputType } from "../../../../Enums";
 import { Selector, Utils } from "../../../../Utils";
 import "./css/CountryFlagListBox.scss";
 import { Component, ComponentProps, ComponentState } from "../../../Component";
 import { FlagUtils } from "../../../../Utils/FlagUtils";
+import { closeOptionsOnOutsideInteraction } from "../../outsideInteraction";
 
 /**
  * Country flag list box props
@@ -34,6 +35,8 @@ export interface CountryFlagListBoxState extends ComponentState {
 
 export class CountryFlagListBox<Props extends CountryFlagListBoxProps> 
 extends Component<Props & CountryFlagListBoxProps, CountryFlagListBoxState> {
+    private readonly containerRef = React.createRef<HTMLDivElement>();
+    private removeOutsideInteractionListener?: () => void;
 
 	constructor(props: Props & CountryFlagListBoxProps, state: CountryFlagListBoxState) {
         super(props, state);
@@ -63,17 +66,29 @@ extends Component<Props & CountryFlagListBoxProps, CountryFlagListBoxState> {
         this.AddCssClass("ContentBox-React");
     }
 
+    componentDidMount() {
+        super.componentDidMount();
+        if (this.containerRef.current) {
+            this.removeOutsideInteractionListener = closeOptionsOnOutsideInteraction(this.containerRef.current);
+        }
+    }
+
+    componentWillUnmount() {
+        this.removeOutsideInteractionListener?.();
+        super.componentWillUnmount();
+    }
+
     render() {
         return(
             <div
                 id={this.GetContainerId(this.props.Id)}
+                ref={this.containerRef}
                 className={this.GetOwnCssClass()}
             >
                 <div
                     id={`${this.props.Id}SelectedFlag`}
                     className="SelectedFlag"
                     onClick={this.HandleFlagSelectedClick}
-                    onMouseLeave={this.HandleMouseLeave}
                 >
                     <this.RenderSelectedFlag/>
                 </div>
@@ -92,7 +107,6 @@ extends Component<Props & CountryFlagListBoxProps, CountryFlagListBoxState> {
             <div
                 id={`${this.props.Id}_options`}
                 className="ContentBoxOptions"
-                onMouseLeave={this.HandleMouseLeave}
             >
                 {
                     this.GetCountryOptions().map((option) => {
@@ -202,19 +216,4 @@ extends Component<Props & CountryFlagListBoxProps, CountryFlagListBoxState> {
         }
     }
 
-    /**
-     * Handle when the user exit the flag list box
-     * 
-     * @param event Event when the user exit the flag list box
-     */
-    private HandleMouseLeave = (event: React.MouseEvent<HTMLDivElement>) => {
-        const contentBox: Selector = new Selector(event.currentTarget).Closest(".CountryFlagListBox-React");
-
-        const summary: Selector = contentBox.Children(".SelectedFlag:hover");
-        const options: Selector = contentBox.Children(".ContentBoxOptions:hover");
-
-        if (summary.Count() == 0 && options.Count() == 0) {
-            contentBox.Children(".ContentBoxOptions").RemoveClass("opened");
-        }
-    }
 }
