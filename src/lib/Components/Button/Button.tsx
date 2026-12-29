@@ -126,7 +126,7 @@ export class Button<Props extends ButtonProps> extends AbstractButton<Props & Bu
             "Button-React",
             VARIANT_CLASSES[this.props.Variant ?? ButtonVariant.Primary],
             SIZE_CLASSES[this.GetSize()],
-            ALIGN_CLASSES[this.props.Align ?? ButtonAlign.Left],
+            ALIGN_CLASSES[this.props.Align ?? ButtonAlign.Center],
             ...this.GetOwnCssClasses(),
         ];
 
