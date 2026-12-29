@@ -4,6 +4,7 @@ import { ButtonSize, ButtonVariant, EnumEvent } from "../../Enums";
 import { Icon, IconProps } from "../Common/Icon";
 import "./css/Button.scss";
 import { AbstractButton, AbstractButtonProps } from "./AbstractButton";
+import { ButtonAlign } from "../../Enums/ButtonAlign";
 
 export interface ButtonProps extends AbstractButtonProps {
     /**
@@ -14,6 +15,10 @@ export interface ButtonProps extends AbstractButtonProps {
      * Size of the button (medium by default)
      */
     Size?: ButtonSize,
+    /**
+     * Alignment of the button (left, center, right)
+     */
+    Align?: ButtonAlign,
     /**
      * The button takes the full width of its container
      */
@@ -46,6 +51,9 @@ export interface ButtonProps extends AbstractButtonProps {
      * Override the caption size (in px)
      */
     CaptionSize?: number,
+    /**
+     * Indicates if the button is a submit button
+     */
     IsSubmit?: boolean,
 }
 
@@ -67,6 +75,12 @@ const ICON_SIZES: Record<ButtonSize, number> = {
     [ButtonSize.Small]: 14,
     [ButtonSize.Medium]: 16,
     [ButtonSize.Large]: 20,
+};
+
+const ALIGN_CLASSES: Record<ButtonAlign, string> = {
+    [ButtonAlign.Left]: "Button-left",
+    [ButtonAlign.Center]: "Button-center",
+    [ButtonAlign.Right]: "Button-right",
 };
 
 export class Button<Props extends ButtonProps> extends AbstractButton<Props & ButtonProps> {
@@ -112,6 +126,7 @@ export class Button<Props extends ButtonProps> extends AbstractButton<Props & Bu
             "Button-React",
             VARIANT_CLASSES[this.props.Variant ?? ButtonVariant.Primary],
             SIZE_CLASSES[this.GetSize()],
+            ALIGN_CLASSES[this.props.Align ?? ButtonAlign.Left],
             ...this.GetOwnCssClasses(),
         ];
 

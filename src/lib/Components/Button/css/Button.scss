@@ -127,6 +127,18 @@
         cursor: progress;
     }
 
+    &.Button-left > span {
+        justify-content: flex-start;
+    }
+
+    &.Button-center > span {
+        justify-content: center;
+    }
+
+    &.Button-right > span {
+        justify-content: flex-end;
+    }
+
     // Content
     > .Button-Content {
         position: relative;
