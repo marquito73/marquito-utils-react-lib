@@ -1,6 +1,6 @@
 {
   "name": "@marquito73/marquito-utils-react-lib",
-  "version": "0.1.332",
+  "version": "0.1.333",
   "description": "Marquito React component library",
   "scripts": {
     "build": "rimraf ./dist && rollup -c",

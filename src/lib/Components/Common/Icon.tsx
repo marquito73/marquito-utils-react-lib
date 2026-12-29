@@ -2,6 +2,7 @@ import * as React from "react";
 import {Component, ComponentProps, ComponentState} from "../Component";
 import CSS from 'csstype';
 import "./css/Icon.scss";
+import "./css/IconV2.scss";
 
 export interface IconProps extends ComponentProps {
     IconClass: string,

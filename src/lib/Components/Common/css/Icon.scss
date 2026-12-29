@@ -11,12 +11,26 @@
     font-display: block;
 }
 
+@font-face {
+    font-family: 'marquito-v2';
+    src: url('../../../../svg/Icons/marquito-v2.woff') format('woff'),
+        url('../../../../svg/Icons/marquito-v2.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+    unicode-range: U+E000-F9FF;
+    font-display: block;
+}
+
 [class^="icon-"], [class*=" icon-"] {
     font-family: 'marquito' !important;
     speak: none;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     font-size: var(--icon-size) !important;
+}
+
+[class*="icon-v2-"] {
+    font-family: 'marquito-v2' !important;
 }
 
 .icon-home:before {

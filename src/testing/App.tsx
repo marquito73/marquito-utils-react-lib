@@ -25,6 +25,7 @@ import { TestSpinner } from "./Spinner/Spinner";
 import { TestCandleChart } from "./Chart/CandleChart";
 import { TestFileInput } from "./File/FileInput";
 import { TestSideBar } from "./SideBar/SideBar";
+import { TestIconShowcase } from "./Icon/Icon";
 
 export default class App extends React.Component<{}, {}> {
 
@@ -60,7 +61,7 @@ export default class App extends React.Component<{}, {}> {
         events.set(EnumEvent.Click, this.buttonMethod);
 
         //return TestIconButton("ibtnTest", "Test icon button", "icon-cancel-circle", "red", "//www.google.fr", true, events);
-        return TestIconButton("ibtnTest", "Test icon button", "icon-cancel-circle", "red", "", false, events);
+        return TestIconButton("ibtnTest", "Test icon button", "icon-v2-user-x", "red", "", false, events);
     }
     public buttonMethod() {
         console.log("Hello world !");
@@ -99,7 +100,7 @@ export default class App extends React.Component<{}, {}> {
     // Tabs
     private getTestTabs = () => {
         const captions: Array<string> = new Array("All", "Component", "Button", "Grid", "Select", "TextArea", "Chip", 
-            "Progress", "Range", "Chart", "Popup", "FileInput", "Spinner", "SideBar");
+            "Progress", "Range", "Chart", "Popup", "FileInput", "Spinner", "SideBar", "Icon");
         const events: Array<Function> = captions.map(caption => {
             return this.tabsTest(caption);
         });
@@ -442,6 +443,11 @@ export default class App extends React.Component<{}, {}> {
                         <div id="SideBar">
                             <div id="sidebar">
                             {<this.getTestSideBar/>}
+                            </div>
+                        </div>
+                        <div id="Icon">
+                            <div id="iconshowcase">
+                                <TestIconShowcase/>
                             </div>
                         </div>
                         {<this.getToastManager/>}
