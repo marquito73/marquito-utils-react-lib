@@ -11,6 +11,11 @@ const packageJson = require("./package.json");
 export default [
   {
     input: "src/lib/index.ts",
+    external: (id) =>
+      id === "react" ||
+      id.startsWith("react/") ||
+      id === "react-dom" ||
+      id.startsWith("react-dom/"),
     output: [
       {
         file: packageJson.main,
